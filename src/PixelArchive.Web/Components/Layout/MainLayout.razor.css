@@ -1,10 +1,33 @@
-main { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
-footer { max-width: 1200px; margin: 0 auto; padding: 1.5rem; border-top: 4px dotted var(--line); color: var(--muted); }
+.page { max-width: 1120px; margin: 0 auto; padding: 0 .6rem; background: #000; }
 
-#blazor-error-ui { display: none; position: fixed; bottom: 0; left: 0; z-index: 1000; box-sizing: border-box; width: 100%; padding: 1rem; background: #7F1D1D; color: #fff; }
+header { padding: 1.25rem 0 1rem; text-align: center; }
+.logo { display: inline-block; font: 900 clamp(1.5rem, 8.8vw, 6rem)/1 var(--title); letter-spacing: -.04em; color: var(--neon); text-decoration: none; transform: skewX(-14deg); }
+.logo:hover { background: none; color: var(--pink); }
+header p { margin: .6rem 0 0; font: 700 .85rem "Courier New", monospace; }
+
+.columns { display: grid; gap: 1rem; }
+main { min-width: 0; padding: 1rem .75rem; border: 6px solid var(--frame); background: #000; }
+
+/* Os botões 88x31 da época, desenhados em CSS. */
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.badge { display: grid; place-content: center; width: 124px; height: 44px; border: 2px outset #EEE; font: .7rem/1.15 var(--small); text-align: center; text-decoration: none; color: #000; }
+.badge b { font-size: .9rem; }
+.badge.igdb { background: linear-gradient(#D9B8FF, #9147FF); }
+.badge.github { background: linear-gradient(#FFF, #B5B5B5); }
+.badge.dotnet { background: #512BD4; color: #FFF; }
+.badge.mobile { background: linear-gradient(90deg, #FFE900, #FF9AD0); }
+a.badge:hover { background: var(--neon); }
+
+footer { padding: 1.25rem 0 2rem; text-align: center; font-size: 1rem; }
+
+#blazor-error-ui { display: none; position: fixed; bottom: 0; left: 0; z-index: 1000; width: 100%; padding: 1rem; background: #7F1D1D; color: #fff; }
 #blazor-error-ui .reload { color: #fff; }
 #blazor-error-ui .dismiss { float: right; cursor: pointer; }
 
-@media (max-width: 480px) {
-    main { padding: 1.5rem 1rem; }
+@media (min-width: 900px) {
+    .page { padding: 0 1.25rem; }
+    .columns { grid-template: "menu main" auto "badges main" 1fr / 170px minmax(0, 1fr); gap: 1rem 1.25rem; }
+    .menu { grid-area: menu; }
+    main { grid-area: main; padding: 1.5rem; }
+    .badges { grid-area: badges; flex-direction: column; align-items: flex-end; justify-content: flex-start; }
 }

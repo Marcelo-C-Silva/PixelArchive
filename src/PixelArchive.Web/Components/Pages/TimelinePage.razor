@@ -10,7 +10,7 @@
 <nav class="jump" aria-label="Décadas">
     @foreach (var decade in Decades)
     {
-        <a href="linha-do-tempo#anos-@decade.Key">@decade.Key</a>
+        <a class="btn" href="linha-do-tempo#anos-@decade.Key">@decade.Key</a>
     }
 </nav>
 
@@ -22,7 +22,7 @@
             @foreach (var milestone in decade)
             {
                 <li class="@milestone.Kind.ToString().ToLowerInvariant()">
-                    <article class="pixel-card">
+                    <article class="card">
                         <p class="meta"><span class="year">@milestone.Year</span> @Label(milestone.Kind)</p>
                         <h3>
                             @if (Link(milestone) is { } href)

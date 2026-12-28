@@ -23,7 +23,7 @@ else
     <nav class="jump" aria-label="Gerações">
         @foreach (var generation in _generations)
         {
-            <a href="consoles#@Anchor(generation)">@(generation.Number is { } n ? $"{n}ª" : "Outros")</a>
+            <a class="btn" href="consoles#@Anchor(generation)">@(generation.Number is { } n ? $"{n}ª" : "Outros")</a>
         }
     </nav>
 
@@ -34,7 +34,7 @@ else
             <div class="game-grid">
                 @foreach (var console in generation.Consoles)
                 {
-                    <article class="pixel-card console" @key="console.IgdbId">
+                    <article class="card console" @key="console.IgdbId">
                         <div class="logo">
                             @if (console.LogoUrl is not null)
                             {

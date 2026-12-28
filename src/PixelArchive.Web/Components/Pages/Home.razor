@@ -8,15 +8,42 @@
 
 <PageTitle>PixelArchive · Museu digital de videogames</PageTitle>
 
-<section class="nes-container is-dark hero">
-    <p class="status">&gt; acervo carregado<span class="cursor" aria-hidden="true">_</span></p>
-    <h1>A história dos videogames, jogo por jogo</h1>
-    <p>Explore jogos e consoles de todas as gerações, de 1972 até hoje.</p>
-    <form method="get" action="catalogo" role="search">
-        <input class="nes-input is-dark" type="search" name="q" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
-        <button class="nes-btn is-primary" type="submit">Buscar</button>
-    </form>
-</section>
+<div class="intro">
+    <div>
+        <section class="featured">
+            <p class="label">jogo do dia . . .</p>
+            <div class="stage">
+                @if (_coverUrl is not null)
+                {
+                    <img src="@_coverUrl" alt="Capa de @Featured.Title" width="264" height="352" />
+                }
+                <div>
+                    <p class="name">☆★ <a href="jogo/@Featured.GameId">@Featured.Title</a> <span>(@Featured.Year)</span></p>
+                    <p class="bubble">@Featured.Text</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h1>Bem-vindo ao mundo PixelArchive!</h1>
+            <p>Este é um <b>museu digital de videogames</b>. Aqui você explora jogos e consoles de todas as gerações, de 1972 até hoje.</p>
+            <form method="get" action="catalogo" role="search">
+                <input class="field" type="search" name="q" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
+                <button class="btn" type="submit">Buscar!</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="tagged updates">
+        <h2>novidades</h2>
+        <ul>
+            @foreach (var (date, text, href) in Updates)
+            {
+                <li><b>@date</b> <a href="@href">@text</a></li>
+            }
+        </ul>
+    </section>
+</div>
 
 <section>
     <div class="heading">
@@ -50,7 +77,7 @@
     <div class="generations">
         @foreach (var (number, console) in Generations)
         {
-            <div class="pixel-card generation">
+            <div class="card generation">
                 <a class="cover-link" href="consoles#geracao-@number"><span class="number">@(number)ª</span> @console</a>
             </div>
         }
@@ -66,6 +93,20 @@
         (6, "PlayStation 2"), (7, "Wii"), (8, "Nintendo Switch"), (9, "PlayStation 5"),
     ];
 
+    private static readonly (string Date, string Text, string Href)[] Updates =
+    [
+        ("28/12/2026", "Linha do tempo com 34 marcos", "linha-do-tempo"),
+        ("28/12/2026", "Consoles separados por geração", "consoles"),
+        ("28/12/2026", "Filtros por ano e plataforma", "catalogo"),
+    ];
+
+    private static readonly IReadOnlyList<Milestone> Classics =
+        Timeline.Milestones.Where(m => m.GameId is not null).ToList();
+
+    // Muda a cada dia e é o mesmo para todos os visitantes.
+    private Milestone Featured { get; } = Classics[DateTime.Today.DayOfYear % Classics.Count];
+
+    private string? _coverUrl;
     private IReadOnlyList<GameSummary>? _games;
     private bool _error;
 
@@ -73,6 +114,7 @@
     {
         try
         {
+            _coverUrl = (await GameService.GetDetailsAsync(Featured.GameId!.Value))?.CoverUrl;
             _games = (await GameService.SearchAsync(new GameFilter(), 1)).Games.Take(FeaturedCount).ToList();
         }
         catch (CatalogUnavailableException e)

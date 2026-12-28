@@ -6,7 +6,7 @@ Museu digital de videogames: catálogo pesquisável de jogos, com capas, anos e 
 
 ## Tecnologias
 
-C# / .NET 10, Blazor Web App, PostgreSQL, Entity Framework Core, IGDB API e NES.css.
+C# / .NET 10, Blazor Web App, PostgreSQL, Entity Framework Core e IGDB API.
 
 ## Como rodar
 
@@ -50,4 +50,4 @@ dotnet test
 
 Dados e capas fornecidos pela [IGDB](https://www.igdb.com).
 
-Visual feito com [NES.css](https://nostalgic-css.github.io/NES.css/) (MIT) e as fontes Press Start 2P e VT323 (SIL OFL 1.1).
+Fonte dos títulos: [Orbitron](https://github.com/theleagueof/orbitron) (SIL OFL 1.1).

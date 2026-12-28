@@ -19,7 +19,7 @@
 }
 else if (_game is not null)
 {
-    <article class="nes-container is-dark details">
+    <article class="details">
         @if (_game.CoverUrl is not null)
         {
             <img class="cover" src="@_game.CoverUrl" alt="Capa de @_game.Name" />
@@ -52,7 +52,7 @@ else if (_game is not null)
             @for (var i = 0; i < _game.Screenshots.Count; i++)
             {
                 var shot = _game.Screenshots[i];
-                <a class="pixel-card" href="@shot.FullUrl" target="_blank" rel="noopener">
+                <a class="card" href="@shot.FullUrl" target="_blank" rel="noopener">
                     <img src="@shot.ThumbnailUrl" alt="Screenshot @(i + 1) de @_game.Name" loading="lazy" />
                 </a>
             }

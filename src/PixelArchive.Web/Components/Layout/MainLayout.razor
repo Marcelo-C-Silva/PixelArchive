@@ -1,15 +1,31 @@
 @inherits LayoutComponentBase
 
-<NavMenu />
+<div class="page">
+    <header>
+        <a class="logo" href="">PixelArchive</a>
+        <p>...museu digital de videogames ★ est. 2026</p>
+    </header>
 
-<main>
-    @Body
-</main>
+    <div class="columns">
+        <div class="menu"><NavMenu /></div>
 
-<footer>
-    Dados e imagens: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a>
-    · Visual: <a href="https://nostalgic-css.github.io/NES.css/" target="_blank" rel="noopener">NES.css</a>
-</footer>
+        <main>
+            @Body
+        </main>
+
+        <div class="badges">
+            <a class="badge igdb" href="https://www.igdb.com" target="_blank" rel="noopener"><b>IGDB</b> dados &amp; capas</a>
+            <a class="badge github" href="https://github.com/Marcelo-C-Silva/PixelArchive" target="_blank" rel="noopener">código no <b>GitHub</b></a>
+            <span class="badge dotnet">feito com <b>.NET 10</b></span>
+            <span class="badge mobile"><b>100%</b> mobile friendly!</span>
+        </div>
+    </div>
+
+    <footer>
+        ★☆★ PixelArchive ★☆★<br />
+        Dados e imagens: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a>
+    </footer>
+</div>
 
 <div id="blazor-error-ui" data-nosnippet>
     Ocorreu um erro inesperado.

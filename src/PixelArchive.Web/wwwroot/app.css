@@ -1,51 +1,62 @@
-@font-face { font-family: "Press Start 2P"; font-display: swap; src: url("fonts/press-start-2p-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
-@font-face { font-family: "Press Start 2P"; font-display: swap; src: url("fonts/press-start-2p-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+2190-2193, U+2212; }
-@font-face { font-family: "VT323"; font-display: swap; src: url("fonts/vt323-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
-@font-face { font-family: "VT323"; font-display: swap; src: url("fonts/vt323-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+2190-2193, U+2212; }
+/* Internet dos anos 2000, feita primeiro para o celular: o CSS base é o de uma coluna,
+   e as telas maiores ganham colunas nos @media (min-width). */
+@font-face { font-family: "Orbitron"; font-weight: 400 900; font-display: swap; src: url("fonts/orbitron-latin.woff2") format("woff2"); }
 
 :root {
-    --bg: #111019;
-    --card: #1C1A27;
-    --line: #4A4463;
-    --purple: #8B5CF6;
-    --purple-dark: #6D3FE0;
-    --link: #B79CFF;
-    --green: #A3E635;
-    --text: #F5F0FF;
-    --muted: #AAA3B8;
-    --title: "Press Start 2P", monospace;
-    --body: "VT323", monospace;
+    --bg: #000;
+    --neon: #0F0;
+    --frame: #00A800;
+    --pink: #FF69B4;
+    --text: #FFF;
+    --muted: #BDBDBD;
+    --bubble: #FFFFB5;
+    --title: "Orbitron", Verdana, sans-serif;
+    --body: "Times New Roman", Tinos, "Liberation Serif", serif;
+    --small: Verdana, Tahoma, "DejaVu Sans", sans-serif;
 }
 
-/* A Press Start 2P cansa em textos longos: fica nos títulos e botões; o resto usa a VT323. */
-html, body { font-family: var(--body); }
-body { margin: 0; background: var(--bg); color: var(--text); font-size: 1.35rem; line-height: 1.35; }
-h1, h2, h3 { font-family: var(--title); font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
-h1 { font-size: clamp(1.2rem, 4vw, 1.75rem); }
-h2 { font-size: 1.1rem; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+    margin: 0;
+    color: var(--text);
+    font: 1.125rem/1.45 var(--body);
+    background: var(--bg) repeating-linear-gradient(0deg, #003B00 0 1px, transparent 1px 24px);
+    background-image: repeating-linear-gradient(0deg, #003B00 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, #003B00 0 1px, transparent 1px 24px);
+}
+img { max-width: 100%; }
+h1, h2, h3 { margin: 0 0 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+h1, h2 { font-family: var(--title); font-style: italic; font-weight: 800; }
+h1 { font-size: clamp(1.4rem, 6vw, 2.1rem); color: var(--neon); }
+h2 { padding-bottom: .3rem; border-bottom: 1px solid var(--pink); font-size: 1.15rem; color: var(--pink); }
 h1:focus { outline: none; }
-a { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
-a:hover { color: var(--green); }
-:focus-visible { outline: 4px solid var(--green) !important; outline-offset: 4px; }
+p { margin: 0 0 1rem; }
+a { color: var(--pink); }
+a:hover { color: #000; background: var(--neon); }
+:focus-visible { outline: 3px dashed var(--bubble); outline-offset: 3px; }
 
-/* NES.css com as cores do PixelArchive. */
-.nes-btn { font-family: var(--title); font-size: .8rem; text-decoration: none; }
-.nes-btn.is-primary { background-color: var(--purple-dark); color: #fff; }
-.nes-btn.is-primary::after { box-shadow: inset -4px -4px #4C27A8; }
-.nes-btn.is-primary:hover { background-color: #5F33CC; }
-.nes-container.is-dark, .nes-container.is-dark.with-title > .title { background-color: var(--card); }
-.nes-container > .title { font-family: var(--title); font-size: .9rem; color: var(--green); }
-.nes-input, .nes-select select { font-family: var(--body); font-size: 1.35rem; }
-.nes-input.is-dark, .nes-select.is-dark select { background-color: var(--card); color: var(--text); }
-.nes-input::placeholder { color: var(--muted); opacity: 1; }
-.nes-select option { background: var(--card); color: var(--text); }
+/* Botões e campos em relevo. 44px de altura mínima para o dedo. */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .4rem 1rem; border: 3px outset #DDD; background: #C6C6C6; color: #000; font: 700 .9rem var(--small); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--pink); color: #000; }
+.btn:active { border-style: inset; }
+.field { min-width: 0; min-height: 44px; padding: .4rem .6rem; border: 3px inset #DDD; border-radius: 0; background: #FFF; color: #000; font: 1rem var(--small); }
 
-/* Card com cantos de pixel, mais leve que um nes-container para grades grandes. */
-.pixel-card { position: relative; margin: 4px; background: var(--card); box-shadow: 0 -4px var(--line), 0 4px var(--line), -4px 0 var(--line), 4px 0 var(--line); }
-.pixel-card:hover, .pixel-card:focus-within { box-shadow: 0 -4px var(--purple), 0 4px var(--purple), -4px 0 var(--purple), 4px 0 var(--purple); }
+.box { padding: 1rem; border: 3px outset var(--neon); background: #000; }
+
+/* Caixa com a etiqueta rosa por cima da borda. */
+.tagged { position: relative; margin-top: 1.25rem; padding: 1.5rem 1rem 1rem; border: 3px solid #DDD; background: #000; }
+.tagged > h2 { position: absolute; top: -1.1rem; left: -.4rem; margin: 0; padding: .25rem .75rem; border: 0; border-radius: 1rem; background: var(--pink); color: #000; font-size: .95rem; }
+
+.card { position: relative; border: 3px outset var(--frame); background: #000; }
+.card:hover, .card:focus-within { border-color: var(--pink); }
 /* O link do card cobre a área toda. */
-.pixel-card .cover-link { color: inherit; text-decoration: none; }
-.pixel-card .cover-link::after { content: ""; position: absolute; inset: 0; }
-.pixel-card:hover .cover-link { color: var(--green); }
+.cover-link::after { content: ""; position: absolute; inset: 0; }
+.cover-link:hover { background: none; color: var(--neon); }
 
-.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: .75rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
+.note { color: var(--muted); font-size: 1rem; }
+
+@media (min-width: 600px) {
+    .game-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+}

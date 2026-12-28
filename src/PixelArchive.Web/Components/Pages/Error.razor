@@ -3,14 +3,14 @@
 
 <PageTitle>Erro · PixelArchive</PageTitle>
 
-<section class="nes-container is-dark">
+<section class="box">
     <h1>Game over</h1>
     <p>Algo deu errado do nosso lado. Tente de novo em instantes.</p>
     @if (!string.IsNullOrEmpty(_requestId))
     {
         <p>Código do erro: <code>@_requestId</code></p>
     }
-    <a class="nes-btn is-primary" href="">Voltar ao início</a>
+    <a class="btn" href="">Voltar ao início</a>
 </section>
 
 @code {
