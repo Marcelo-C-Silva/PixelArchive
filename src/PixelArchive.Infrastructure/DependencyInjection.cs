@@ -24,6 +24,7 @@ public static class DependencyInjection
         services.AddSingleton<IgdbTokenProvider>();
         services.AddSingleton<IGameCatalogClient, IgdbClient>();
         services.AddScoped<GameService>();
+        services.AddScoped<ConsoleService>();
 
         return services;
     }

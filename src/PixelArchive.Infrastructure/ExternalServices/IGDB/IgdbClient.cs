@@ -73,6 +73,20 @@ public sealed class IgdbClient(
         return result;
     }
 
+    public async Task<IReadOnlyList<ConsoleRecord>> GetConsolesAsync(CancellationToken ct = default)
+    {
+        const string query = "fields name,generation,platform_type,platform_logo.image_id,platform_family.name,"
+            + "versions.companies.manufacturer,versions.companies.company.name,versions.platform_version_release_dates.date; "
+            + "where platform_type = (1,5); limit 500;"; // 1 = console de mesa, 5 = portátil
+        if (cache.TryGetValue("consoles", out IReadOnlyList<ConsoleRecord>? cached))
+            return cached!;
+
+        var platforms = await QueryAsync<IgdbPlatform>("platforms", query, ct);
+        IReadOnlyList<ConsoleRecord> result = platforms.Where(p => p.Name is not null).Select(ToConsole).ToList();
+        cache.Set("consoles", result, PlatformsCacheDuration);
+        return result;
+    }
+
     internal static string BuildSearchQuery(GameFilter filter, int offset, int limit)
     {
         // Aspas e barras encerrariam a string da consulta.
@@ -158,6 +172,22 @@ public sealed class IgdbClient(
         Names(game.Platforms),
         Names(game.Franchises));
 
+    private static ConsoleRecord ToConsole(IgdbPlatform platform)
+    {
+        var versions = platform.Versions ?? [];
+        var firstRelease = versions.SelectMany(v => v.PlatformVersionReleaseDates ?? []).Min(r => r.Date);
+
+        return new ConsoleRecord(
+            platform.Id,
+            platform.Name!,
+            platform.Generation,
+            platform.PlatformType == 5,
+            platform.PlatformLogo?.ImageId is { } id ? $"https://images.igdb.com/igdb/image/upload/t_logo_med/{id}.png" : null,
+            platform.PlatformFamily?.Name,
+            Names(versions.SelectMany(v => v.Companies ?? []).Where(c => c.Manufacturer).Select(c => c.Company).OfType<IgdbNamed>()),
+            firstRelease is { } date ? DateTimeOffset.FromUnixTimeSeconds(date).Year : null);
+    }
+
     private static ReleaseInfo? ToRelease(IgdbGame game)
     {
         if (game.FirstReleaseDate is not { } seconds)
@@ -186,6 +216,10 @@ public sealed class IgdbClient(
     private record IgdbReleaseDate(long? Date, string? Human);
     private record IgdbImage(string? ImageId);
     private record IgdbInvolvedCompany(bool Developer, bool Publisher, IgdbNamed? Company);
-    private record IgdbPlatform(long Id, string? Name);
+    private record IgdbPlatform(
+        long Id, string? Name, int? Generation, int? PlatformType, IgdbImage? PlatformLogo,
+        IgdbNamed? PlatformFamily, List<IgdbPlatformVersion>? Versions);
+    private record IgdbPlatformVersion(List<IgdbPlatformCompany>? Companies, List<IgdbReleaseDate>? PlatformVersionReleaseDates);
+    private record IgdbPlatformCompany(bool Manufacturer, IgdbNamed? Company);
     private record IgdbNamed(string? Name);
 }

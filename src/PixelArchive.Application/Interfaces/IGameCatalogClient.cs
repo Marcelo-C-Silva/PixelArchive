@@ -15,6 +15,10 @@ public interface IGameCatalogClient
     /// <summary>Todas as plataformas, em ordem alfabética.</summary>
     /// <exception cref="CatalogUnavailableException">A fonte externa falhou ou não está configurada.</exception>
     Task<IReadOnlyList<PlatformOption>> GetPlatformsAsync(CancellationToken ct = default);
+
+    /// <summary>Consoles de mesa e portáteis, sem ordem definida.</summary>
+    /// <exception cref="CatalogUnavailableException">A fonte externa falhou ou não está configurada.</exception>
+    Task<IReadOnlyList<ConsoleRecord>> GetConsolesAsync(CancellationToken ct = default);
 }
 
 public class CatalogUnavailableException(string message, Exception? inner = null) : Exception(message, inner);

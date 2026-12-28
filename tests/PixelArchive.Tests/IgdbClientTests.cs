@@ -177,4 +177,27 @@ public class IgdbClientTests
         Assert.Equal(["Atari 2600", "iOS", "SNES"], platforms.Select(p => p.Name));
         Assert.Equal(1, api.GameCalls);
     }
+
+    [Fact]
+    public async Task Console_usa_a_primeira_data_entre_as_versoes()
+    {
+        using var client = Client(new FakeApi((HttpStatusCode.OK,
+            """
+            [{"id":33,"name":"Game Boy","generation":4,"platform_type":5,"platform_logo":{"id":1,"image_id":"pl7m"},
+              "platform_family":{"id":5,"name":"Nintendo"},
+              "versions":[{"id":1,"platform_version_release_dates":[{"id":1,"date":837907200}]},
+                          {"id":2,"companies":[{"id":1,"manufacturer":true,"company":{"id":1,"name":"70"}}],
+                           "platform_version_release_dates":[{"id":2,"date":609120000},{"id":3}]},
+                          {"id":3}]},
+             {"id":1,"name":"Sem nada","platform_type":1}]
+            """)));
+
+        var consoles = await client.GetConsolesAsync();
+
+        Assert.Equal(1989, consoles[0].ReleaseYear);
+        Assert.True(consoles[0].IsPortable);
+        Assert.EndsWith("/pl7m.png", consoles[0].LogoUrl);
+        Assert.Equal("70", Assert.Single(consoles[0].Manufacturers));
+        Assert.Null(consoles[1].ReleaseYear);
+    }
 }

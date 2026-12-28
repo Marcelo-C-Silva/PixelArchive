@@ -1,0 +1,82 @@
+@page "/consoles"
+@attribute [StreamRendering]
+@using PixelArchive.Application.DTOs
+@using PixelArchive.Application.Interfaces
+@using PixelArchive.Application.Services
+@inject ConsoleService ConsoleService
+@inject ILogger<Consoles> Logger
+
+<PageTitle>Consoles · PixelArchive</PageTitle>
+
+<h1>Consoles</h1>
+
+@if (_error)
+{
+    <p role="alert">Não foi possível consultar os consoles agora. Tente de novo em instantes.</p>
+}
+else if (_generations is null)
+{
+    <p>Carregando...</p>
+}
+else
+{
+    <nav class="jump" aria-label="Gerações">
+        @foreach (var generation in _generations)
+        {
+            <a href="consoles#@Anchor(generation)">@(generation.Number is { } n ? $"{n}ª" : "Outros")</a>
+        }
+    </nav>
+
+    @foreach (var generation in _generations)
+    {
+        <section id="@Anchor(generation)">
+            <h2>@(generation.Number is { } n ? $"{n}ª geração" : "Outros aparelhos")</h2>
+            <div class="grid">
+                @foreach (var console in generation.Consoles)
+                {
+                    <article class="console" @key="console.IgdbId">
+                        <div class="logo">
+                            @if (console.LogoUrl is not null)
+                            {
+                                <img src="@console.LogoUrl" alt="" loading="lazy" />
+                            }
+                            else
+                            {
+                                <span aria-hidden="true">@console.Name</span>
+                            }
+                        </div>
+                        <h3><a href="catalogo?plataforma=@console.IgdbId">@console.Name</a></h3>
+                        @if (console.Manufacturer is not null)
+                        {
+                            <p class="maker">@console.Manufacturer</p>
+                        }
+                        <p><span class="year">@(console.ReleaseYear?.ToString() ?? "Sem data")</span>@(console.IsPortable ? " · Portátil" : "")</p>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+}
+
+<footer>Dados e logos: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a>, com correções do PixelArchive</footer>
+
+@code {
+    private IReadOnlyList<ConsoleGeneration>? _generations;
+    private bool _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _generations = await ConsoleService.GetGenerationsAsync();
+        }
+        catch (CatalogUnavailableException e)
+        {
+            Logger.LogError(e, "Falha ao consultar os consoles");
+            _error = true;
+        }
+    }
+
+    private static string Anchor(ConsoleGeneration generation) =>
+        generation.Number is { } n ? $"geracao-{n}" : "outros";
+}
