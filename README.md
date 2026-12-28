@@ -12,7 +12,14 @@ C# / .NET 10, Blazor Web App, PostgreSQL, Entity Framework Core e IGDB API.
 
 Requisitos: .NET 10 SDK, PostgreSQL e um aplicativo registrado no [console da Twitch](https://dev.twitch.tv/console).
 
-1. Ajuste o servidor, a porta e o usuário do banco em `src/PixelArchive.Web/appsettings.Development.json`.
+1. Crie um usuário só para o site e um banco que pertença a ele (não use o `postgres` no site):
+
+   ```sql
+   CREATE ROLE pixelarchive_app LOGIN PASSWORD 'SENHA';
+   CREATE DATABASE pixelarchive OWNER pixelarchive_app;
+   ```
+
+   Se precisar, ajuste o servidor e a porta em `src/PixelArchive.Web/appsettings.Development.json`.
 2. Salve os segredos fora do código:
 
    ```sh
@@ -21,7 +28,7 @@ Requisitos: .NET 10 SDK, PostgreSQL e um aplicativo registrado no [console da Tw
    dotnet user-secrets set "IGDB:ClientSecret" "CLIENT_SECRET" --project src/PixelArchive.Web
    ```
 
-3. Crie o banco e inicie o site:
+3. Crie as tabelas e inicie o site:
 
    ```sh
    dotnet tool restore
