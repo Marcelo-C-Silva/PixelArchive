@@ -2,7 +2,7 @@
 
 Museu digital de videogames: catálogo pesquisável de jogos, com capas, anos e plataformas vindos da [IGDB](https://www.igdb.com).
 
-> Em desenvolvimento. Hoje: busca, capas e paginação. A seguir: detalhes do jogo, consoles, filtros e identidade visual.
+> Em desenvolvimento. Hoje: busca, capas, paginação e detalhes do jogo. A seguir: consoles, filtros e identidade visual.
 
 ## Tecnologias
 

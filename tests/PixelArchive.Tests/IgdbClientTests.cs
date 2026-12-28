@@ -93,4 +93,46 @@ public class IgdbClientTests
         Assert.Equal(1, page.Page);
         Assert.False(page.HasNext);
     }
+
+    [Fact]
+    public async Task Detalhes_separam_desenvolvedora_de_distribuidora()
+    {
+        using var client = Client(new FakeApi((HttpStatusCode.OK,
+            """
+            [{"id":7,"name":"Jogo","summary":"Resumo","first_release_date":509328000,
+              "release_dates":[{"id":1,"date":509328000,"human":"Feb 21, 1986"}],
+              "cover":{"id":1,"image_id":"co1"},"screenshots":[{"id":1,"image_id":"sc1"}],
+              "genres":[{"id":1,"name":"Aventura"}],"franchises":[{"id":1,"name":"Série"}],
+              "involved_companies":[
+                {"id":1,"developer":true,"publisher":false,"company":{"id":1,"name":"Estúdio"}},
+                {"id":2,"developer":false,"publisher":true,"company":{"id":2,"name":"Editora"}}]}]
+            """)));
+
+        var game = await client.GetGameAsync(7);
+
+        Assert.NotNull(game);
+        Assert.Equal(["Estúdio"], game.Developers);
+        Assert.Equal(["Editora"], game.Publishers);
+        Assert.Equal(["Série"], game.Franchises);
+        Assert.EndsWith("/t_1080p/sc1.jpg", Assert.Single(game.Screenshots).FullUrl);
+        Assert.Equal(new(new DateOnly(1986, 2, 21), true), game.Release);
+        Assert.Empty(game.Platforms);
+    }
+
+    [Fact]
+    public async Task Data_so_com_ano_nao_e_exata()
+    {
+        using var client = Client(new FakeApi((HttpStatusCode.OK,
+            """[{"id":7,"name":"Jogo","first_release_date":536371200,"release_dates":[{"id":1,"date":536371200,"human":"1986"}]}]""")));
+
+        Assert.False((await client.GetGameAsync(7))!.Release!.IsExact);
+    }
+
+    [Fact]
+    public async Task Jogo_inexistente_devolve_nulo()
+    {
+        using var client = Client(new FakeApi((HttpStatusCode.OK, "[]")));
+        Assert.Null(await client.GetGameAsync(999));
+        Assert.Null(await new GameService(client).GetDetailsAsync(0));
+    }
 }

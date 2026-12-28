@@ -41,7 +41,7 @@ else
                 {
                     <div class="no-cover">Sem capa</div>
                 }
-                <h2>@game.Name</h2>
+                <h2><a href="jogo/@game.IgdbId">@game.Name</a></h2>
                 <p class="year">@(game.ReleaseYear?.ToString() ?? "Sem data")</p>
                 <p class="platforms">@string.Join(", ", game.Platforms.Take(3))@(game.Platforms.Count > 3 ? "…" : "")</p>
             </article>

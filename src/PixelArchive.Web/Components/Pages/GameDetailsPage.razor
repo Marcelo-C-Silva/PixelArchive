@@ -1,0 +1,100 @@
+@page "/jogo/{Id:long}"
+@using System.Globalization
+@using PixelArchive.Application.DTOs
+@using PixelArchive.Application.Interfaces
+@using PixelArchive.Application.Services
+@inject GameService GameService
+@inject NavigationManager Navigation
+@inject ILogger<GameDetailsPage> Logger
+
+@* Sem StreamRendering: um jogo inexistente precisa responder 404 antes de a página começar a ser enviada. *@
+
+<PageTitle>@(_game?.Name ?? "Jogo") · PixelArchive</PageTitle>
+
+<p><a href="catalogo">← Catálogo</a></p>
+
+@if (_error)
+{
+    <p role="alert">Não foi possível consultar este jogo agora. Tente de novo em instantes.</p>
+}
+else if (_game is not null)
+{
+    <article class="details">
+        @if (_game.CoverUrl is not null)
+        {
+            <img class="cover" src="@_game.CoverUrl" alt="Capa de @_game.Name" />
+        }
+        else
+        {
+            <div class="cover no-cover">Sem capa</div>
+        }
+        <div class="info">
+            <h1>@_game.Name</h1>
+            <p class="release">@ReleaseText(_game.Release)</p>
+            @if (!string.IsNullOrWhiteSpace(_game.Summary))
+            {
+                <p class="summary" lang="en">@_game.Summary</p>
+            }
+            <dl>
+                @Row("Desenvolvedora", _game.Developers)
+                @Row("Distribuidora", _game.Publishers)
+                @Row("Gêneros", _game.Genres)
+                @Row("Plataformas", _game.Platforms)
+                @Row("Franquia", _game.Franchises)
+            </dl>
+        </div>
+    </article>
+
+    @if (_game.Screenshots.Count > 0)
+    {
+        <h2>Screenshots</h2>
+        <div class="shots">
+            @for (var i = 0; i < _game.Screenshots.Count; i++)
+            {
+                var shot = _game.Screenshots[i];
+                <a href="@shot.FullUrl" target="_blank" rel="noopener">
+                    <img src="@shot.ThumbnailUrl" alt="Screenshot @(i + 1) de @_game.Name" loading="lazy" />
+                </a>
+            }
+        </div>
+    }
+}
+
+<footer>Dados e imagens: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a></footer>
+
+@code {
+    private static readonly CultureInfo Portuguese = CultureInfo.GetCultureInfo("pt-BR");
+
+    [Parameter] public long Id { get; set; }
+
+    private GameDetails? _game;
+    private bool _error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _error = false;
+        try
+        {
+            _game = await GameService.GetDetailsAsync(Id);
+        }
+        catch (CatalogUnavailableException e)
+        {
+            Logger.LogError(e, "Falha ao consultar o jogo {Id}", Id);
+            _error = true;
+            return;
+        }
+
+        if (_game is null)
+            Navigation.NotFound();
+    }
+
+    private static string ReleaseText(ReleaseInfo? release) => release switch
+    {
+        null => "Data de lançamento desconhecida",
+        { IsExact: true } => release.Date.ToString("d 'de' MMMM 'de' yyyy", Portuguese),
+        _ => release.Date.Year.ToString(),
+    };
+
+    private static RenderFragment Row(string label, IReadOnlyList<string> values) =>
+        @<text>@if (values.Count > 0) {<dt>@label</dt><dd>@string.Join(", ", values)</dd>}</text>;
+}

@@ -22,4 +22,7 @@ public class GameService(IGameCatalogClient client)
 
         return new GamePage(games.Take(PageSize).ToList(), page, games.Count > PageSize && page < MaxPage);
     }
+
+    public Task<GameDetails?> GetDetailsAsync(long igdbId, CancellationToken ct = default) =>
+        igdbId > 0 ? client.GetGameAsync(igdbId, ct) : Task.FromResult<GameDetails?>(null);
 }

@@ -42,6 +42,20 @@ public sealed class IgdbClient(
         return result;
     }
 
+    public async Task<GameDetails?> GetGameAsync(long igdbId, CancellationToken ct = default)
+    {
+        var query = $"fields name,summary,first_release_date,release_dates.date,release_dates.human,cover.image_id,"
+            + "screenshots.image_id,genres.name,platforms.name,franchises.name,involved_companies.developer,"
+            + $"involved_companies.publisher,involved_companies.company.name; where id = {igdbId};";
+        if (cache.TryGetValue(query, out GameDetails? cached))
+            return cached;
+
+        var game = (await QueryAsync<IgdbGame>("games", query, ct)).FirstOrDefault();
+        var result = game is null ? null : ToDetails(game);
+        cache.Set(query, result, CacheDuration);
+        return result;
+    }
+
     internal static string BuildSearchQuery(string? term, int offset, int limit)
     {
         const string fields = "fields name,first_release_date,cover.image_id,platforms.name;";
@@ -96,12 +110,50 @@ public sealed class IgdbClient(
         game.Id,
         game.Name ?? "Sem título",
         game.FirstReleaseDate is { } date ? DateTimeOffset.FromUnixTimeSeconds(date).Year : null,
-        game.Cover?.ImageId is { } id ? $"https://images.igdb.com/igdb/image/upload/t_cover_big/{id}.jpg" : null,
-        game.Platforms?.Select(p => p.Name).OfType<string>().ToList() ?? []);
+        ImageUrl(game.Cover, "cover_big"),
+        Names(game.Platforms));
+
+    private static GameDetails ToDetails(IgdbGame game) => new(
+        game.Id,
+        game.Name ?? "Sem título",
+        game.Summary,
+        ToRelease(game),
+        ImageUrl(game.Cover, "cover_big_2x"),
+        game.Screenshots?.Where(s => s.ImageId is not null)
+            .Select(s => new Screenshot(ImageUrl(s, "screenshot_med")!, ImageUrl(s, "1080p")!)).ToList() ?? [],
+        Companies(game, c => c.Developer),
+        Companies(game, c => c.Publisher),
+        Names(game.Genres),
+        Names(game.Platforms),
+        Names(game.Franchises));
+
+    private static ReleaseInfo? ToRelease(IgdbGame game)
+    {
+        if (game.FirstReleaseDate is not { } seconds)
+            return null;
+
+        // Sem dia conhecido, a IGDB grava 31/12 e descreve a data como "1986". Com dia: "Feb 21, 1986".
+        var exact = game.ReleaseDates?.Any(r => r.Date == seconds && r.Human?.Contains(',') == true) == true;
+        return new ReleaseInfo(DateOnly.FromDateTime(DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime), exact);
+    }
+
+    private static List<string> Companies(IgdbGame game, Func<IgdbInvolvedCompany, bool> role) =>
+        Names(game.InvolvedCompanies?.Where(role).Select(c => c.Company).OfType<IgdbNamed>());
+
+    private static List<string> Names(IEnumerable<IgdbNamed>? items) =>
+        items?.Select(i => i.Name).OfType<string>().Distinct().ToList() ?? [];
+
+    private static string? ImageUrl(IgdbImage? image, string size) =>
+        image?.ImageId is { } id ? $"https://images.igdb.com/igdb/image/upload/t_{size}/{id}.jpg" : null;
 
     public void Dispose() => _limiter.Dispose();
 
-    private record IgdbGame(long Id, string? Name, long? FirstReleaseDate, IgdbCover? Cover, List<IgdbNamed>? Platforms);
-    private record IgdbCover(string? ImageId);
+    private record IgdbGame(
+        long Id, string? Name, string? Summary, long? FirstReleaseDate, List<IgdbReleaseDate>? ReleaseDates,
+        IgdbImage? Cover, List<IgdbImage>? Screenshots, List<IgdbNamed>? Genres, List<IgdbNamed>? Platforms,
+        List<IgdbNamed>? Franchises, List<IgdbInvolvedCompany>? InvolvedCompanies);
+    private record IgdbReleaseDate(long? Date, string? Human);
+    private record IgdbImage(string? ImageId);
+    private record IgdbInvolvedCompany(bool Developer, bool Publisher, IgdbNamed? Company);
     private record IgdbNamed(string? Name);
 }

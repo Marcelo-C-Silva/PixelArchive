@@ -3,7 +3,7 @@
 .search button { padding: .5rem 1rem; border: 0; border-radius: 6px; background: #6D3FE0; color: #fff; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
-.game { background: #1C1A27; color: #F5F0FF; border-radius: 8px; overflow: hidden; padding-bottom: .75rem; }
+.game { position: relative; background: #1C1A27; color: #F5F0FF; border-radius: 8px; overflow: hidden; padding-bottom: .75rem; }
 .game img, .no-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .no-cover { display: grid; place-items: center; background: #111019; color: #AAA3B8; }
 .game h2 { font-size: 1rem; margin: .75rem .75rem .25rem; }
@@ -13,3 +13,8 @@
 
 .pager { display: flex; gap: 1rem; justify-content: center; margin: 1.5rem 0; }
 footer { font-size: .85rem; }
+
+/* O link do título cobre o card inteiro. */
+.game h2 a { color: inherit; text-decoration: none; }
+.game h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.game:hover, .game:focus-within { outline: 2px solid #8B5CF6; }
