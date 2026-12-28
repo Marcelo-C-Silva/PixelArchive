@@ -1,62 +1,82 @@
-/* Internet dos anos 2000, feita primeiro para o celular: o CSS base é o de uma coluna,
+/* Cinza, preto, branco e ameixa, feito primeiro para o celular: o CSS base é o de uma coluna,
    e as telas maiores ganham colunas nos @media (min-width). */
-@font-face { font-family: "Orbitron"; font-weight: 400 900; font-display: swap; src: url("fonts/orbitron-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 700; font-display: swap; src: url("fonts/ibm-plex-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display SC"; font-display: swap; src: url("fonts/playfair-display-sc-400.woff2") format("woff2"); }
 
 :root {
-    --bg: #000;
-    --neon: #0F0;
-    --frame: #00A800;
-    --pink: #FF69B4;
-    --text: #FFF;
-    --muted: #BDBDBD;
-    --bubble: #FFFFB5;
-    --title: "Orbitron", Verdana, sans-serif;
-    --body: "Times New Roman", Tinos, "Liberation Serif", serif;
-    --small: Verdana, Tahoma, "DejaVu Sans", sans-serif;
+    --page: #E5E1E3;
+    --paper: #FBFBFB;
+    --ink: #171517;
+    --line: #494149;
+    --plum: #2C1821;
+    --wine: #6B2B45;
+    --mauve: #B5AAB1;
+    --lilac: #C6C1CB;
+    --muted: #645B63;
+    --serif: "Playfair Display SC", Georgia, serif;
+    --mono: "IBM Plex Mono", "Courier New", monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-    margin: 0;
-    color: var(--text);
-    font: 1.125rem/1.45 var(--body);
-    background: var(--bg) repeating-linear-gradient(0deg, #003B00 0 1px, transparent 1px 24px);
-    background-image: repeating-linear-gradient(0deg, #003B00 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, #003B00 0 1px, transparent 1px 24px);
-}
+body { margin: 0; color: var(--ink); font: .95rem/1.5 var(--mono); background: #1C181C; }
+button, input, select { font: inherit; }
 img { max-width: 100%; }
-h1, h2, h3 { margin: 0 0 1rem; line-height: 1.25; overflow-wrap: anywhere; }
-h1, h2 { font-family: var(--title); font-style: italic; font-weight: 800; }
-h1 { font-size: clamp(1.4rem, 6vw, 2.1rem); color: var(--neon); }
-h2 { padding-bottom: .3rem; border-bottom: 1px solid var(--pink); font-size: 1.15rem; color: var(--pink); }
+h1, h2, h3 { margin: 0 0 .75rem; line-height: 1.25; overflow-wrap: anywhere; }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.35rem; }
 h1:focus { outline: none; }
 p { margin: 0 0 1rem; }
-a { color: var(--pink); }
-a:hover { color: #000; background: var(--neon); }
-:focus-visible { outline: 3px dashed var(--bubble); outline-offset: 3px; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--paper); background: var(--plum); }
+:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+[hidden] { display: none !important; }
 
-/* Botões e campos em relevo. 44px de altura mínima para o dedo. */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .4rem 1rem; border: 3px outset #DDD; background: #C6C6C6; color: #000; font: 700 .9rem var(--small); text-decoration: none; cursor: pointer; }
-.btn:hover { background: var(--pink); color: #000; }
-.btn:active { border-style: inset; }
-.field { min-width: 0; min-height: 44px; padding: .4rem .6rem; border: 3px inset #DDD; border-radius: 0; background: #FFF; color: #000; font: 1rem var(--small); }
+/* Caixa branca simples. */
+.box { min-width: 0; padding: 1rem; border: 2px solid var(--line); background: var(--paper); }
+.box > :last-child { margin-bottom: 0; }
 
-.box { padding: 1rem; border: 3px outset var(--neon); background: #000; }
+/* Painel preto das boas-vindas e dos títulos de página. */
+.dark { position: relative; min-width: 0; padding: 1.25rem 1rem; border: 2px solid var(--ink); background: #211E21; color: #D9D2D6; }
+.dark h1 { color: var(--paper); }
+.dark > :last-child { margin-bottom: 0; }
+.dark a:hover { background: var(--mauve); color: var(--ink); }
+.dark :focus-visible { outline-color: var(--paper); }
 
-/* Caixa com a etiqueta rosa por cima da borda. */
-.tagged { position: relative; margin-top: 1.25rem; padding: 1.5rem 1rem 1rem; border: 3px solid #DDD; background: #000; }
-.tagged > h2 { position: absolute; top: -1.1rem; left: -.4rem; margin: 0; padding: .25rem .75rem; border: 0; border-radius: 1rem; background: var(--pink); color: #000; font-size: .95rem; }
+/* Título e caixa das colunas laterais. */
+.plate { margin: 0; padding: .5rem .75rem; font: 700 .8rem/1.4 var(--mono); text-transform: uppercase; background: var(--plum); color: var(--paper); }
+.side { margin: 0 0 .9rem; padding: .75rem; border: 2px solid var(--plum); border-top: 0; background: var(--paper); font-size: .85rem; }
+.side > :last-child { margin-bottom: 0; }
 
-.card { position: relative; border: 3px outset var(--frame); background: #000; }
-.card:hover, .card:focus-within { border-color: var(--pink); }
+/* 44px de altura mínima para o dedo. */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .3rem .9rem; border: 2px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--plum); color: var(--paper); }
+.btn:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+.field { min-width: 0; min-height: 44px; padding: .3rem .6rem; border: 2px solid var(--line); border-radius: 0; background: #FFF; color: var(--ink); }
+.field::placeholder { color: var(--muted); opacity: 1; }
+
+.card { position: relative; border: 2px solid var(--line); background: #FFF; }
+.card:hover, .card:focus-within { border-color: var(--wine); }
 /* O link do card cobre a área toda. */
 .cover-link::after { content: ""; position: absolute; inset: 0; }
-.cover-link:hover { background: none; color: var(--neon); }
+.cover-link:hover { background: none; color: var(--wine); }
 
-.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: .75rem; }
-.jump { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
-.note { color: var(--muted); font-size: 1rem; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: .75rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .5rem; }
+.note { color: var(--muted); }
+.dark .note { color: var(--mauve); }
+
+.gif img { max-width: 100%; height: auto; vertical-align: middle; }
+/* Some o fundo preto do GIF no painel escuro. */
+.dark .gif img { mix-blend-mode: lighten; }
+.page-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.page-title h1 { margin: 0; }
+.page-title .gif { flex: none; }
 
 @media (min-width: 600px) {
-    .game-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+    h1 { font-size: 2rem; }
+    .dark { padding: 1.5rem 1.75rem; }
+    .game-grid { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); }
 }

@@ -11,15 +11,13 @@
 
 <PageTitle>@(_game?.Name ?? "Jogo") · PixelArchive</PageTitle>
 
-<p><a href="catalogo">← Catálogo</a></p>
-
 @if (_error)
 {
-    <p role="alert">Não foi possível consultar este jogo agora. Tente de novo em instantes.</p>
+    <p class="box" role="alert">Não foi possível consultar este jogo agora. Tente de novo em instantes.</p>
 }
 else if (_game is not null)
 {
-    <article class="details">
+    <article class="box details">
         @if (_game.CoverUrl is not null)
         {
             <img class="cover" src="@_game.CoverUrl" alt="Capa de @_game.Name" />
@@ -29,6 +27,7 @@ else if (_game is not null)
             <div class="cover no-cover">Sem capa</div>
         }
         <div class="info">
+            <p><a href="catalogo">← Catálogo</a></p>
             <h1>@_game.Name</h1>
             <p class="release">@ReleaseText(_game.Release)</p>
             @if (!string.IsNullOrWhiteSpace(_game.Summary))

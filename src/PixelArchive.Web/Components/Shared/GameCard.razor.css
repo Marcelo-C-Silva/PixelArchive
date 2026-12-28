@@ -1,7 +1,7 @@
 img, .no-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-.no-cover { display: grid; place-items: center; background: #1A1A1A; color: var(--muted); }
-.info { padding: .5rem; font: .8rem/1.35 var(--small); }
-h3 { margin: 0 0 .3rem; font: 700 .85rem/1.3 var(--small); }
+.no-cover { display: grid; place-items: center; background: var(--page); color: var(--muted); }
+.info { padding: .5rem; font-size: .8rem; line-height: 1.35; }
+h3 { margin: 0 0 .25rem; font-size: .88rem; }
 p { margin: 0; }
-.year { color: var(--neon); }
+.year { color: var(--wine); font-weight: 700; }
 .platforms { font-size: .75rem; color: var(--muted); }

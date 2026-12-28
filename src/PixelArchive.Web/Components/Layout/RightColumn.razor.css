@@ -1,0 +1,20 @@
+/* No celular a busca fica na página inicial e no catálogo. */
+.search { display: none; }
+form { display: grid; gap: .5rem; }
+.field { width: 100%; }
+
+.pong { padding: .4rem; background: var(--ink); text-align: center; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { margin-bottom: .7rem; }
+li a { display: block; }
+.new { margin-left: .5ch; padding: 0 .3rem; background: var(--wine); color: var(--paper); font-size: .75rem; }
+
+/* Os botões 88x31 da época, desenhados em CSS. */
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.badge { display: grid; place-content: center; width: 136px; height: 46px; border: 2px outset var(--mauve); background: linear-gradient(#FFF, var(--lilac)); color: var(--ink); font-size: .72rem; line-height: 1.25; text-align: center; text-decoration: none; }
+.badge.inverse { background: linear-gradient(var(--line), var(--ink)); color: var(--paper); }
+a.badge:hover { background: var(--wine); color: var(--paper); }
+
+@media (min-width: 760px) {
+    .search { display: block; }
+}

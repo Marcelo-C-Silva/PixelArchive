@@ -8,19 +8,26 @@
 
 <PageTitle>Consoles · PixelArchive</PageTitle>
 
-<h1>Consoles</h1>
+<div class="dark">
+    <div class="page-title">
+        <h1>Consoles</h1>
+        <RetroGif Name="controle" Width="66" Height="54" />
+    </div>
+    <p>Os aparelhos, da primeira geração até hoje. Clique em um para ver os jogos dele.</p>
+    <p class="note">Alguns fabricantes e anos foram corrigidos pelo PixelArchive.</p>
+</div>
 
 @if (_error)
 {
-    <p role="alert">Não foi possível consultar os consoles agora. Tente de novo em instantes.</p>
+    <p class="box" role="alert">Não foi possível consultar os consoles agora. Tente de novo em instantes.</p>
 }
 else if (_generations is null)
 {
-    <p>Carregando...</p>
+    <p class="box">Carregando...</p>
 }
 else
 {
-    <nav class="jump" aria-label="Gerações">
+    <nav class="box jump" aria-label="Gerações">
         @foreach (var generation in _generations)
         {
             <a class="btn" href="consoles#@Anchor(generation)">@(generation.Number is { } n ? $"{n}ª" : "Outros")</a>
@@ -29,7 +36,7 @@ else
 
     @foreach (var generation in _generations)
     {
-        <section id="@Anchor(generation)">
+        <section class="box" id="@Anchor(generation)">
             <h2>@(generation.Number is { } n ? $"{n}ª geração" : "Outros aparelhos")</h2>
             <div class="game-grid">
                 @foreach (var console in generation.Consoles)
@@ -57,8 +64,6 @@ else
         </section>
     }
 }
-
-<p class="note">Alguns fabricantes e anos foram corrigidos pelo PixelArchive.</p>
 
 @code {
     private IReadOnlyList<ConsoleGeneration>? _generations;

@@ -1,33 +1,34 @@
-.page { max-width: 1120px; margin: 0 auto; padding: 0 .6rem; background: #000; }
+.page { position: relative; max-width: 1080px; margin: 0 auto; }
 
-header { padding: 1.25rem 0 1rem; text-align: center; }
-.logo { display: inline-block; font: 900 clamp(1.5rem, 8.8vw, 6rem)/1 var(--title); letter-spacing: -.04em; color: var(--neon); text-decoration: none; transform: skewX(-14deg); }
-.logo:hover { background: none; color: var(--pink); }
-header p { margin: .6rem 0 0; font: 700 .85rem "Courier New", monospace; }
+.banner { position: relative; display: grid; place-items: center; height: 150px; overflow: hidden; border-bottom: 2px solid var(--mauve); background: radial-gradient(ellipse at 50% 60%, #4A2032, #171517 70%); }
+.logo { font: 400 clamp(2.1rem, 11.5vw, 5.2rem)/1 var(--serif); color: var(--paper); text-decoration: none; text-shadow: 0 0 14px #B5AAB1; }
+.logo:hover { background: none; color: var(--mauve); }
 
-.columns { display: grid; gap: 1rem; }
-main { min-width: 0; padding: 1rem .75rem; border: 6px solid var(--frame); background: #000; }
+.strip { display: flex; justify-content: space-around; gap: .5rem; margin: 0; padding: .45rem .5rem; font-size: .75rem; line-height: 1.4; color: #D9D2D6; background: var(--plum); }
+.years { display: none; }
 
-/* Os botões 88x31 da época, desenhados em CSS. */
-.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
-.badge { display: grid; place-content: center; width: 124px; height: 44px; border: 2px outset #EEE; font: .7rem/1.15 var(--small); text-align: center; text-decoration: none; color: #000; }
-.badge b { font-size: .9rem; }
-.badge.igdb { background: linear-gradient(#D9B8FF, #9147FF); }
-.badge.github { background: linear-gradient(#FFF, #B5B5B5); }
-.badge.dotnet { background: #512BD4; color: #FFF; }
-.badge.mobile { background: linear-gradient(90deg, #FFE900, #FF9AD0); }
-a.badge:hover { background: var(--neon); }
-
-footer { padding: 1.25rem 0 2rem; text-align: center; font-size: 1rem; }
+.columns { display: grid; gap: .9rem; padding: .75rem .6rem; }
+main { display: grid; gap: .9rem; align-content: start; min-width: 0; }
+aside, .nav { min-width: 0; }
+footer { color: #D9D2D6; padding: .5rem 1rem 1.5rem; text-align: center; font-size: .85rem; }
 
 #blazor-error-ui { display: none; position: fixed; bottom: 0; left: 0; z-index: 1000; width: 100%; padding: 1rem; background: #7F1D1D; color: #fff; }
 #blazor-error-ui .reload { color: #fff; }
 #blazor-error-ui .dismiss { float: right; cursor: pointer; }
 
-@media (min-width: 900px) {
-    .page { padding: 0 1.25rem; }
-    .columns { grid-template: "menu main" auto "badges main" 1fr / 170px minmax(0, 1fr); gap: 1rem 1.25rem; }
-    .menu { grid-area: menu; }
-    main { grid-area: main; padding: 1.5rem; }
-    .badges { grid-area: badges; flex-direction: column; align-items: flex-end; justify-content: flex-start; }
+@media (min-width: 480px) {
+    .years { display: inline; }
+}
+
+@media (min-width: 760px) {
+    .banner { height: 220px; }
+    .columns { grid-template: "nav main" auto "right main" auto "left main" 1fr / 190px minmax(0, 1fr); gap: 0 .9rem; }
+    .nav { grid-area: nav; }
+    main { grid-area: main; }
+    .left { grid-area: left; }
+    .right { grid-area: right; }
+}
+
+@media (min-width: 1040px) {
+    .columns { grid-template: "left main right" auto "nav main right" 1fr / 190px minmax(0, 1fr) 190px; }
 }

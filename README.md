@@ -50,6 +50,6 @@ dotnet test
 
 Dados e capas fornecidos pela [IGDB](https://www.igdb.com).
 
-Fonte dos títulos: [Orbitron](https://github.com/theleagueof/orbitron) (SIL OFL 1.1).
+Fontes: [IBM Plex Mono](https://github.com/IBM/plex) e [Playfair Display SC](https://github.com/clauseggers/Playfair-Display) (SIL OFL 1.1).
 
 GIFs de páginas antigas do GeoCities, via [GifCities](https://gifcities.org), do Internet Archive. A origem de cada um está em `src/PixelArchive.Web/wwwroot/gifs/ORIGEM.txt`.

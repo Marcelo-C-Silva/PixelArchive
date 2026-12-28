@@ -9,56 +9,63 @@
 
 <PageTitle>Catálogo · PixelArchive</PageTitle>
 
-<h1>Catálogo</h1>
+<div class="dark">
+    <div class="page-title">
+        <h1>Catálogo</h1>
+        <RetroGif Name="joystick" Width="60" Height="72" />
+    </div>
 
-<form method="get" action="catalogo" class="search" role="search">
-    <input class="field" type="search" name="q" value="@_filter.Term" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
-    <select class="field" name="plataforma" aria-label="Plataforma">
-        <option value="">Todas as plataformas</option>
-        @foreach (var platform in _platforms)
+    <form method="get" action="catalogo" class="search" role="search">
+        <input class="field" type="search" name="q" value="@_filter.Term" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
+        <select class="field" name="plataforma" aria-label="Plataforma">
+            <option value="">Todas as plataformas</option>
+            @foreach (var platform in _platforms)
+            {
+                <option value="@platform.IgdbId" selected="@(platform.IgdbId == _filter.PlatformId)">@platform.Name</option>
+            }
+        </select>
+        <input class="field" type="number" name="ano" value="@_filter.Year" min="@GameService.MinYear" max="@GameService.MaxYear" placeholder="Ano" aria-label="Ano de lançamento" />
+        <button class="btn" type="submit">Buscar</button>
+        @if (!_filter.IsEmpty)
         {
-            <option value="@platform.IgdbId" selected="@(platform.IgdbId == _filter.PlatformId)">@platform.Name</option>
+            <a class="btn" href="catalogo">Limpar</a>
         }
-    </select>
-    <input class="field" type="number" name="ano" value="@_filter.Year" min="@GameService.MinYear" max="@GameService.MaxYear" placeholder="Ano" aria-label="Ano de lançamento" />
-    <button class="btn" type="submit">Buscar</button>
-    @if (!_filter.IsEmpty)
-    {
-        <a class="btn" href="catalogo">Limpar</a>
-    }
-</form>
+    </form>
+</div>
 
 @if (_error)
 {
-    <p role="alert">Não foi possível consultar o catálogo agora. Tente de novo em instantes.</p>
+    <p class="box" role="alert">Não foi possível consultar o catálogo agora. Tente de novo em instantes.</p>
 }
 else if (_result is null)
 {
-    <p>Carregando...</p>
+    <p class="box">Carregando...</p>
 }
 else if (_result.Games.Count == 0)
 {
-    <p>Nenhum jogo encontrado.</p>
+    <p class="box">Nenhum jogo encontrado.</p>
 }
 else
 {
-    <div class="game-grid">
-        @foreach (var game in _result.Games)
-        {
-            <GameCard Game="game" @key="game.IgdbId" />
-        }
-    </div>
-    <nav class="pager" aria-label="Páginas">
-        @if (_result.Page > 1)
-        {
-            <a class="btn" href="@PageUrl(_result.Page - 1)">← Anterior</a>
-        }
-        <span>Página @_result.Page</span>
-        @if (_result.HasNext)
-        {
-            <a class="btn" href="@PageUrl(_result.Page + 1)">Próxima →</a>
-        }
-    </nav>
+    <section class="box" aria-label="Resultados">
+        <div class="game-grid">
+            @foreach (var game in _result.Games)
+            {
+                <GameCard Game="game" @key="game.IgdbId" />
+            }
+        </div>
+        <nav class="pager" aria-label="Páginas">
+            @if (_result.Page > 1)
+            {
+                <a class="btn" href="@PageUrl(_result.Page - 1)">← Anterior</a>
+            }
+            <span>Página @_result.Page</span>
+            @if (_result.HasNext)
+            {
+                <a class="btn" href="@PageUrl(_result.Page + 1)">Próxima →</a>
+            }
+        </nav>
+    </section>
 }
 
 @code {

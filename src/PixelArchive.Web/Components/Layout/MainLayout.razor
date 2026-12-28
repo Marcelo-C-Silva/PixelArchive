@@ -2,28 +2,31 @@
 
 <div class="page">
     <header>
-        <a class="logo" href="">PixelArchive</a>
-        <p>...museu digital de videogames ★ est. 2026</p>
+        <div class="banner">
+            <a class="logo" href="">PixelArchive</a>
+        </div>
+        <p class="strip">
+            <span>aberto 24 horas</span>
+            <span class="years">1972 → hoje</span>
+            <span>@DateTime.Today.ToString("d 'de' MMM 'de' yyyy", Portuguese)</span>
+        </p>
     </header>
 
     <div class="columns">
-        <div class="menu"><NavMenu /></div>
+        <div class="nav"><NavMenu /></div>
 
         <main>
             @Body
         </main>
 
-        <div class="badges">
-            <a class="badge igdb" href="https://www.igdb.com" target="_blank" rel="noopener"><b>IGDB</b> dados &amp; capas</a>
-            <a class="badge github" href="https://github.com/Marcelo-C-Silva/PixelArchive" target="_blank" rel="noopener">código no <b>GitHub</b></a>
-            <span class="badge dotnet">feito com <b>.NET 10</b></span>
-            <span class="badge mobile"><b>100%</b> mobile friendly!</span>
-        </div>
+        <aside class="left" aria-label="Sobre o site"><LeftColumn /></aside>
+        <aside class="right" aria-label="Busca e novidades"><RightColumn /></aside>
     </div>
 
     <footer>
-        ★☆★ PixelArchive ★☆★<br />
-        Dados e imagens: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a>
+        PixelArchive, desde 2026<br />
+        Dados e imagens: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a><br />
+        GIFs: <a href="https://gifcities.org" target="_blank" rel="noopener">GifCities</a>, do Internet Archive
     </footer>
 </div>
 
@@ -32,3 +35,7 @@
     <a href="." class="reload">Recarregar</a>
     <span class="dismiss">✕</span>
 </div>
+
+@code {
+    private static readonly System.Globalization.CultureInfo Portuguese = System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+}

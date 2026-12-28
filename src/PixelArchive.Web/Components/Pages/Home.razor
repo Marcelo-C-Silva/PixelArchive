@@ -8,48 +8,43 @@
 
 <PageTitle>PixelArchive · Museu digital de videogames</PageTitle>
 
-<div class="intro">
-    <div>
-        <section class="featured">
-            <p class="label">jogo do dia . . .</p>
-            <div class="stage">
-                @if (_coverUrl is not null)
-                {
-                    <img src="@_coverUrl" alt="Capa de @Featured.Title" width="264" height="352" />
-                }
-                <div>
-                    <p class="name">☆★ <a href="jogo/@Featured.GameId">@Featured.Title</a> <span>(@Featured.Year)</span></p>
-                    <p class="bubble">@Featured.Text</p>
-                </div>
-            </div>
-        </section>
+<section class="dark">
+    <h1>Bem-vindo ao PixelArchive!</h1>
+    <p>Um museu digital dedicado aos videogames. Aqui você explora jogos e consoles de todas as gerações, de 1972 até hoje.</p>
+    <p>Entre, fique à vontade e mexa em tudo. O acervo está sempre crescendo.</p>
+    <form method="get" action="catalogo" role="search">
+        <input class="field" type="search" name="q" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
+        <button class="btn" type="submit">Buscar →</button>
+    </form>
+</section>
 
-        <section>
-            <h1>Bem-vindo ao mundo PixelArchive!</h1>
-            <p>Este é um <b>museu digital de videogames</b>. Aqui você explora jogos e consoles de todas as gerações, de 1972 até hoje.</p>
-            <form method="get" action="catalogo" role="search">
-                <input class="field" type="search" name="q" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
-                <button class="btn" type="submit">Buscar!</button>
-            </form>
-        </section>
-    </div>
+<div class="pair">
+    <section class="box featured">
+        <h2>Jogo do dia</h2>
+        @if (_coverUrl is not null)
+        {
+            <img src="@_coverUrl" alt="Capa de @Featured.Title" width="264" height="352" />
+        }
+        <p><b><a href="jogo/@Featured.GameId">@Featured.Title</a></b><br />@Featured.Year</p>
+        <p>@Featured.Text</p>
+    </section>
 
-    <section class="tagged updates">
-        <h2>novidades</h2>
-        <ul>
-            @foreach (var (date, text, href) in Updates)
-            {
-                <li><b>@date</b> <a href="@href">@text</a></li>
-            }
-        </ul>
+    <section class="box guide">
+        <h2>O que tem aqui</h2>
+        <h3>/catálogo</h3>
+        <p>Busca de jogos, com filtros por ano e plataforma.</p>
+        <p class="go"><a class="btn" href="catalogo">Ver jogos →</a></p>
+        <h3>/consoles</h3>
+        <p>Os aparelhos, separados por geração.</p>
+        <p class="go"><a class="btn" href="consoles">Ver consoles →</a></p>
+        <h3>/linha-do-tempo</h3>
+        <p>Os marcos da história dos videogames.</p>
+        <p class="go"><a class="btn" href="linha-do-tempo">Ver marcos →</a></p>
     </section>
 </div>
 
-<section>
-    <div class="heading">
-        <h2>Destaques do acervo</h2>
-        <a href="catalogo">Ver todos</a>
-    </div>
+<section class="box">
+    <h2 class="center">Destaques do acervo</h2>
     @if (_error)
     {
         <p role="alert">Os destaques não estão disponíveis agora. Tente de novo em instantes.</p>
@@ -66,39 +61,12 @@
                 <GameCard Game="game" @key="game.IgdbId" />
             }
         </div>
+        <p class="more"><a class="btn" href="catalogo">Ver todos</a></p>
     }
-</section>
-
-<section>
-    <div class="heading">
-        <h2>Viaje pelas gerações</h2>
-        <a href="linha-do-tempo">Ver a linha do tempo</a>
-    </div>
-    <div class="generations">
-        @foreach (var (number, console) in Generations)
-        {
-            <div class="card generation">
-                <a class="cover-link" href="consoles#geracao-@number"><span class="number">@(number)ª</span> @console</a>
-            </div>
-        }
-    </div>
 </section>
 
 @code {
     private const int FeaturedCount = 12;
-
-    private static readonly (int Number, string Console)[] Generations =
-    [
-        (1, "Odyssey"), (2, "Atari 2600"), (3, "NES"), (4, "Super Nintendo"), (5, "PlayStation"),
-        (6, "PlayStation 2"), (7, "Wii"), (8, "Nintendo Switch"), (9, "PlayStation 5"),
-    ];
-
-    private static readonly (string Date, string Text, string Href)[] Updates =
-    [
-        ("28/12/2026", "Linha do tempo com 34 marcos", "linha-do-tempo"),
-        ("28/12/2026", "Consoles separados por geração", "consoles"),
-        ("28/12/2026", "Filtros por ano e plataforma", "catalogo"),
-    ];
 
     private static readonly IReadOnlyList<Milestone> Classics =
         Timeline.Milestones.Where(m => m.GameId is not null).ToList();

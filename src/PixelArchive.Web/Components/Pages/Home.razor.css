@@ -1,37 +1,18 @@
-section { margin-bottom: 2rem; }
-
-.label { margin-bottom: .5rem; border-bottom: 1px solid var(--text); font-style: italic; }
-.stage { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1rem; align-items: start; }
-.stage img { display: block; width: 100%; height: auto; border: 3px outset #DDD; }
-.name { margin-bottom: .75rem; font: italic 700 .95rem/1.4 var(--title); overflow-wrap: anywhere; }
-.name span { color: var(--neon); }
-.bubble { position: relative; margin: 0; padding: .75rem; border-radius: 1rem; background: var(--bubble); color: #000; font: .85rem/1.5 var(--small); }
-.bubble::before { content: ""; position: absolute; left: -11px; top: 1.1rem; border: 8px solid transparent; border-left: 0; border-right: 12px solid var(--bubble); }
-
 form { display: flex; gap: .5rem; }
-form .field { flex: 1; }
+form .field { flex: 1; width: 100%; }
 
-.updates { font: .85rem/1.5 var(--small); }
-.updates ul { margin: 0; padding: 0; list-style: none; }
-.updates li { padding: .4rem 0; }
-.updates b { display: block; }
+.pair { display: grid; gap: 1rem; }
+.featured { text-align: center; }
+.featured img { display: block; width: 150px; height: auto; margin: 0 auto 1rem; border: 2px solid var(--line); }
 
-.heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--pink); }
-.heading h2 { margin: 0; border: 0; }
+.guide h3 { margin-bottom: .1rem; font-size: 1rem; }
+.guide p { margin-bottom: .5rem; }
+.guide .go { margin-bottom: 1rem; text-align: right; }
+.guide .go:last-child { margin-bottom: 0; }
 
-.generations { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: .5rem; }
-.generation { padding: .5rem; font: .8rem/1.35 var(--small); }
-.generation a { overflow-wrap: anywhere; }
-.number { display: block; font: italic 800 1.3rem var(--title); color: var(--neon); }
+.center, .more { text-align: center; }
+.more { margin-top: 1rem; }
 
 @media (min-width: 600px) {
-    .generations { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
-    .stage { grid-template-columns: 170px minmax(0, 1fr); }
-    .name { font-size: 1.15rem; }
-    .bubble { font-size: .95rem; }
-}
-
-@media (min-width: 900px) {
-    .intro { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 0 1.75rem; }
-    .updates { align-self: start; }
+    .pair { grid-template-columns: 220px minmax(0, 1fr); }
 }

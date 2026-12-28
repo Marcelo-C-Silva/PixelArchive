@@ -4,19 +4,24 @@
 
 <PageTitle>Linha do tempo · PixelArchive</PageTitle>
 
-<h1>Linha do tempo</h1>
-<p>Os marcos que fizeram a história dos videogames, pelo ano do primeiro lançamento.</p>
+<div class="dark">
+    <div class="page-title">
+        <h1>Linha do tempo</h1>
+        <RetroGif Name="ampulheta" Width="34" Height="79" />
+    </div>
+    <p>Os marcos que fizeram a história dos videogames, pelo ano do primeiro lançamento.</p>
 
-<nav class="jump" aria-label="Décadas">
-    @foreach (var decade in Decades)
-    {
-        <a class="btn" href="linha-do-tempo#anos-@decade.Key">@decade.Key</a>
-    }
-</nav>
+    <nav class="jump" aria-label="Décadas">
+        @foreach (var decade in Decades)
+        {
+            <a class="btn" href="linha-do-tempo#anos-@decade.Key">@decade.Key</a>
+        }
+    </nav>
+</div>
 
 @foreach (var decade in Decades)
 {
-    <section id="anos-@decade.Key">
+    <section class="box" id="anos-@decade.Key">
         <h2>Anos @decade.Key</h2>
         <ol>
             @foreach (var milestone in decade)
@@ -42,7 +47,7 @@
     </section>
 }
 
-<p class="note">Seleção e textos do PixelArchive. Fatos conferidos na <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipédia em inglês</a> em dezembro de 2026.</p>
+<p class="box note">Seleção e textos do PixelArchive. Fatos conferidos na <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipédia em inglês</a> em dezembro de 2026.</p>
 
 @code {
     private static readonly IReadOnlyList<IGrouping<int, Milestone>> Decades =

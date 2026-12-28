@@ -1,9 +1,27 @@
+@using PixelArchive.Application.Services
+
 <nav aria-label="Principal">
-    <p aria-hidden="true">navegação . . .</p>
-    <ul>
-        <li><NavLink href="" Match="NavLinkMatch.All">início</NavLink></li>
-        <li><NavLink href="catalogo">catálogo</NavLink></li>
-        <li><NavLink href="consoles">consoles</NavLink></li>
-        <li><NavLink href="linha-do-tempo">linha do tempo</NavLink></li>
+    <h2 class="plate">navegação</h2>
+    <ul class="tree">
+        <li><NavLink href="" Match="NavLinkMatch.All">Início</NavLink></li>
+        <li><NavLink href="catalogo">Catálogo</NavLink></li>
+        <li>
+            <NavLink href="consoles">Consoles</NavLink>
+            <ul>
+                @for (var n = 1; n <= 9; n++)
+                {
+                    <li><a href="consoles#geracao-@n">@(n)ª geração</a></li>
+                }
+            </ul>
+        </li>
+        <li>
+            <NavLink href="linha-do-tempo">Linha do tempo</NavLink>
+            <ul>
+                @foreach (var decade in Timeline.Milestones.Select(m => m.Decade).Distinct())
+                {
+                    <li><a href="linha-do-tempo#anos-@decade">Anos @decade</a></li>
+                }
+            </ul>
+        </li>
     </ul>
 </nav>
