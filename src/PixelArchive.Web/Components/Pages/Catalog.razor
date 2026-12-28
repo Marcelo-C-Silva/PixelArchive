@@ -1,0 +1,89 @@
+@page "/catalogo"
+@attribute [StreamRendering]
+@using PixelArchive.Application.DTOs
+@using PixelArchive.Application.Interfaces
+@using PixelArchive.Application.Services
+@inject GameService GameService
+@inject ILogger<Catalog> Logger
+
+<PageTitle>Catálogo · PixelArchive</PageTitle>
+
+<h1>Catálogo</h1>
+
+<form method="get" action="catalogo" class="search" role="search">
+    <input type="search" name="q" value="@Term" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
+    <button type="submit">Buscar</button>
+</form>
+
+@if (_error)
+{
+    <p role="alert">Não foi possível consultar o catálogo agora. Tente de novo em instantes.</p>
+}
+else if (_result is null)
+{
+    <p>Carregando...</p>
+}
+else if (_result.Games.Count == 0)
+{
+    <p>Nenhum jogo encontrado.</p>
+}
+else
+{
+    <div class="grid">
+        @foreach (var game in _result.Games)
+        {
+            <article class="game" @key="game.IgdbId">
+                @if (game.CoverUrl is not null)
+                {
+                    <img src="@game.CoverUrl" alt="Capa de @game.Name" loading="lazy" width="264" height="352" />
+                }
+                else
+                {
+                    <div class="no-cover">Sem capa</div>
+                }
+                <h2>@game.Name</h2>
+                <p class="year">@(game.ReleaseYear?.ToString() ?? "Sem data")</p>
+                <p class="platforms">@string.Join(", ", game.Platforms.Take(3))@(game.Platforms.Count > 3 ? "…" : "")</p>
+            </article>
+        }
+    </div>
+    <nav class="pager" aria-label="Páginas">
+        @if (_result.Page > 1)
+        {
+            <a href="@PageUrl(_result.Page - 1)">← Anterior</a>
+        }
+        <span>Página @_result.Page</span>
+        @if (_result.HasNext)
+        {
+            <a href="@PageUrl(_result.Page + 1)">Próxima →</a>
+        }
+    </nav>
+}
+
+<footer>Dados e capas: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a></footer>
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] private string? Term { get; set; }
+    [SupplyParameterFromQuery(Name = "pagina")] private int? PageNumber { get; set; }
+
+    private GamePage? _result;
+    private bool _error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _result = null;
+        _error = false;
+        try
+        {
+            _result = await GameService.SearchAsync(Term, PageNumber ?? 1);
+        }
+        catch (CatalogUnavailableException e)
+        {
+            Logger.LogError(e, "Falha ao consultar o catálogo");
+            _error = true;
+        }
+    }
+
+    private string PageUrl(int page) =>
+        $"catalogo?pagina={page}" + (string.IsNullOrWhiteSpace(Term) ? "" : $"&q={Uri.EscapeDataString(Term)}");
+}

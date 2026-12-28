@@ -1,0 +1,44 @@
+# PixelArchive
+
+Museu digital de videogames: catálogo pesquisável de jogos, com capas, anos e plataformas vindos da [IGDB](https://www.igdb.com).
+
+> Em desenvolvimento. Hoje: busca, capas e paginação. A seguir: detalhes do jogo, consoles, filtros e identidade visual.
+
+## Tecnologias
+
+C# / .NET 10, Blazor Web App, PostgreSQL, Entity Framework Core e IGDB API.
+
+## Como rodar
+
+Requisitos: .NET 10 SDK, PostgreSQL e um aplicativo registrado no [console da Twitch](https://dev.twitch.tv/console).
+
+1. Ajuste o servidor, a porta e o usuário do banco em `src/PixelArchive.Web/appsettings.Development.json`.
+2. Salve os segredos fora do código:
+
+   ```sh
+   dotnet user-secrets set "Database:Password" "SENHA" --project src/PixelArchive.Web
+   dotnet user-secrets set "IGDB:ClientId" "CLIENT_ID" --project src/PixelArchive.Web
+   dotnet user-secrets set "IGDB:ClientSecret" "CLIENT_SECRET" --project src/PixelArchive.Web
+   ```
+
+3. Crie o banco e inicie o site:
+
+   ```sh
+   dotnet tool restore
+   dotnet ef database update -p src/PixelArchive.Infrastructure -s src/PixelArchive.Web
+   dotnet run --project src/PixelArchive.Web
+   ```
+
+O catálogo fica em `http://localhost:5244/catalogo`.
+
+No Windows, clone em uma pasta de caminho curto (por exemplo, `C:\dev`), para não passar do limite de 260 caracteres.
+
+## Testes
+
+```sh
+dotnet test
+```
+
+## Créditos
+
+Dados e capas fornecidos pela [IGDB](https://www.igdb.com).
