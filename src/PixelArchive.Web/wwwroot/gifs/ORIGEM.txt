@@ -1,0 +1,9 @@
+GIFs de páginas pessoais do GeoCities (1994-2009), encontrados no GifCities, do Internet Archive: https://gifcities.org
+Os autores são desconhecidos e não há licença declarada. Se um deles for seu, abra uma issue no GitHub para receber crédito ou pedir a remoção.
+Cada .png é o primeiro quadro do GIF, usado quando a pessoa clica em "parar animações".
+
+ampulheta.gif  https://web.archive.org/web/20090804045713/http://geocities.com/SouthBeach/Pointe/1275/RetroRoom.html
+joystick.gif   https://web.archive.org/web/20091024123508/http://geocities.com/jjcorporation2002/macintosh.html
+controle.gif   https://web.archive.org/web/20091024010158/http://geocities.com/TimesSquare/Cauldron/5112/
+pong.gif       https://web.archive.org/web/20090731125652/http://geocities.com/EnchantedForest/Cottage/7867/index.html
+em-obras.gif   https://web.archive.org/web/20091024021948/http://geocities.com/gioabergamo2002/personalphoto/friends.htm

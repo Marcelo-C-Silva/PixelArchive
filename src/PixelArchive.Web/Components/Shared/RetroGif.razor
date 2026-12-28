@@ -1,0 +1,12 @@
+@* GIF decorativo. O botão de parar animações (js/animacoes.js) troca pelo primeiro quadro parado. *@
+<picture class="gif">
+    <source srcset="gifs/@(Name).png" media="not all" />
+    <img src="gifs/@(Name).gif" width="@Width" height="@Height" alt="@Alt" />
+</picture>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter, EditorRequired] public int Width { get; set; }
+    [Parameter, EditorRequired] public int Height { get; set; }
+    [Parameter] public string Alt { get; set; } = "";
+}
