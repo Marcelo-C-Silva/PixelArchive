@@ -31,10 +31,10 @@ else
     {
         <section id="@Anchor(generation)">
             <h2>@(generation.Number is { } n ? $"{n}ª geração" : "Outros aparelhos")</h2>
-            <div class="grid">
+            <div class="game-grid">
                 @foreach (var console in generation.Consoles)
                 {
-                    <article class="console" @key="console.IgdbId">
+                    <article class="pixel-card console" @key="console.IgdbId">
                         <div class="logo">
                             @if (console.LogoUrl is not null)
                             {
@@ -45,7 +45,7 @@ else
                                 <span aria-hidden="true">@console.Name</span>
                             }
                         </div>
-                        <h3><a href="catalogo?plataforma=@console.IgdbId">@console.Name</a></h3>
+                        <h3><a class="cover-link" href="catalogo?plataforma=@console.IgdbId">@console.Name</a></h3>
                         @if (console.Manufacturer is not null)
                         {
                             <p class="maker">@console.Manufacturer</p>
@@ -58,7 +58,7 @@ else
     }
 }
 
-<footer>Dados e logos: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a>, com correções do PixelArchive</footer>
+<p class="note">Alguns fabricantes e anos foram corrigidos pelo PixelArchive.</p>
 
 @code {
     private IReadOnlyList<ConsoleGeneration>? _generations;

@@ -19,7 +19,7 @@
 }
 else if (_game is not null)
 {
-    <article class="details">
+    <article class="nes-container is-dark details">
         @if (_game.CoverUrl is not null)
         {
             <img class="cover" src="@_game.CoverUrl" alt="Capa de @_game.Name" />
@@ -52,15 +52,13 @@ else if (_game is not null)
             @for (var i = 0; i < _game.Screenshots.Count; i++)
             {
                 var shot = _game.Screenshots[i];
-                <a href="@shot.FullUrl" target="_blank" rel="noopener">
+                <a class="pixel-card" href="@shot.FullUrl" target="_blank" rel="noopener">
                     <img src="@shot.ThumbnailUrl" alt="Screenshot @(i + 1) de @_game.Name" loading="lazy" />
                 </a>
             }
         </div>
     }
 }
-
-<footer>Dados e imagens: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a></footer>
 
 @code {
     private static readonly CultureInfo Portuguese = CultureInfo.GetCultureInfo("pt-BR");

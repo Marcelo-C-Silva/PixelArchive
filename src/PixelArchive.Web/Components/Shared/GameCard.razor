@@ -1,0 +1,21 @@
+@using PixelArchive.Application.DTOs
+
+<article class="pixel-card game">
+    @if (Game.CoverUrl is not null)
+    {
+        <img src="@Game.CoverUrl" alt="Capa de @Game.Name" loading="lazy" width="264" height="352" />
+    }
+    else
+    {
+        <div class="no-cover">Sem capa</div>
+    }
+    <div class="info">
+        <h3><a class="cover-link" href="jogo/@Game.IgdbId">@Game.Name</a></h3>
+        <p class="year">@(Game.ReleaseYear?.ToString() ?? "Sem data")</p>
+        <p class="platforms">@string.Join(", ", Game.Platforms.Take(3))@(Game.Platforms.Count > 3 ? "…" : "")</p>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public GameSummary Game { get; set; } = null!;
+}

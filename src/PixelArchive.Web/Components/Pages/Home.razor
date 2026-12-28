@@ -1,7 +1,81 @@
-﻿@page "/"
+@page "/"
+@attribute [StreamRendering]
+@using PixelArchive.Application.DTOs
+@using PixelArchive.Application.Interfaces
+@using PixelArchive.Application.Services
+@inject GameService GameService
+@inject ILogger<Home> Logger
 
-<PageTitle>Home</PageTitle>
+<PageTitle>PixelArchive · Museu digital de videogames</PageTitle>
 
-<h1>Hello, world!</h1>
+<section class="nes-container is-dark hero">
+    <p class="status">&gt; acervo carregado<span class="cursor" aria-hidden="true">_</span></p>
+    <h1>A história dos videogames, jogo por jogo</h1>
+    <p>Explore jogos e consoles de todas as gerações, de 1972 até hoje.</p>
+    <form method="get" action="catalogo" role="search">
+        <input class="nes-input is-dark" type="search" name="q" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
+        <button class="nes-btn is-primary" type="submit">Buscar</button>
+    </form>
+</section>
 
-Welcome to your new app.
+<section>
+    <div class="heading">
+        <h2>Destaques do acervo</h2>
+        <a href="catalogo">Ver todos</a>
+    </div>
+    @if (_error)
+    {
+        <p role="alert">Os destaques não estão disponíveis agora. Tente de novo em instantes.</p>
+    }
+    else if (_games is null)
+    {
+        <p>Carregando...</p>
+    }
+    else
+    {
+        <div class="game-grid">
+            @foreach (var game in _games)
+            {
+                <GameCard Game="game" @key="game.IgdbId" />
+            }
+        </div>
+    }
+</section>
+
+<section>
+    <h2>Viaje pelas gerações</h2>
+    <div class="generations">
+        @foreach (var (number, console) in Generations)
+        {
+            <div class="pixel-card generation">
+                <a class="cover-link" href="consoles#geracao-@number"><span class="number">@(number)ª</span> @console</a>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private const int FeaturedCount = 12;
+
+    private static readonly (int Number, string Console)[] Generations =
+    [
+        (1, "Odyssey"), (2, "Atari 2600"), (3, "NES"), (4, "Super Nintendo"), (5, "PlayStation"),
+        (6, "PlayStation 2"), (7, "Wii"), (8, "Nintendo Switch"), (9, "PlayStation 5"),
+    ];
+
+    private IReadOnlyList<GameSummary>? _games;
+    private bool _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _games = (await GameService.SearchAsync(new GameFilter(), 1)).Games.Take(FeaturedCount).ToList();
+        }
+        catch (CatalogUnavailableException e)
+        {
+            Logger.LogError(e, "Falha ao consultar os destaques");
+            _error = true;
+        }
+    }
+}

@@ -2,11 +2,11 @@
 
 Museu digital de videogames: catálogo pesquisável de jogos, com capas, anos e plataformas vindos da [IGDB](https://www.igdb.com).
 
-> Em desenvolvimento. Hoje: busca, capas, filtros por ano e plataforma, detalhes do jogo e consoles por geração. A seguir: identidade visual.
+> MVP completo: busca, filtros por ano e plataforma, detalhes do jogo e consoles por geração.
 
 ## Tecnologias
 
-C# / .NET 10, Blazor Web App, PostgreSQL, Entity Framework Core e IGDB API.
+C# / .NET 10, Blazor Web App, PostgreSQL, Entity Framework Core, IGDB API e NES.css.
 
 ## Como rodar
 
@@ -49,3 +49,5 @@ dotnet test
 ## Créditos
 
 Dados e capas fornecidos pela [IGDB](https://www.igdb.com).
+
+Visual feito com [NES.css](https://nostalgic-css.github.io/NES.css/) (MIT) e as fontes Press Start 2P e VT323 (SIL OFL 1.1).
