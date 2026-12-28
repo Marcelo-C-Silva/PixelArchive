@@ -50,6 +50,6 @@ dotnet test
 
 Dados e capas fornecidos pela [IGDB](https://www.igdb.com).
 
-Fontes: [IBM Plex Mono](https://github.com/IBM/plex) e [Playfair Display SC](https://github.com/clauseggers/Playfair-Display) (SIL OFL 1.1).
+Fontes: [IBM Plex Mono](https://github.com/IBM/plex) e [Playfair Display SC](https://github.com/clauseggers/Playfair-Display) (SIL OFL 1.1). O logo usa a [AmazDooM](https://www.dafont.com/amazdoom.font), de Amazingmax, sob [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/): só uso não comercial.
 
 GIFs de páginas antigas do GeoCities, via [GifCities](https://gifcities.org), do Internet Archive. A origem de cada um está em `src/PixelArchive.Web/wwwroot/gifs/ORIGEM.txt`.

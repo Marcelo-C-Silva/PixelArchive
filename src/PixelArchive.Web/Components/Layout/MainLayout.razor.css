@@ -1,8 +1,10 @@
 .page { position: relative; max-width: 1080px; margin: 0 auto; }
 
 .banner { position: relative; display: grid; place-items: center; height: 150px; overflow: hidden; border-bottom: 2px solid var(--mauve); background: radial-gradient(ellipse at 50% 60%, #4A2032, #171517 70%); }
-.logo { font: 400 clamp(2.1rem, 11.5vw, 5.2rem)/1 var(--serif); color: var(--paper); text-decoration: none; text-shadow: 0 0 14px #B5AAB1; }
-.logo:hover { background: none; color: var(--mauve); }
+/* A cor vem do degradê recortado no texto. */
+.logo { padding: .25em .1em 0; font: 400 clamp(4rem, 23vw, 12.5rem)/.7 "AmazDooM Left", var(--serif); white-space: nowrap; text-decoration: none; color: transparent; background: linear-gradient(#FBFBFB, #D9D2D6 50%, #A03A62) text; filter: drop-shadow(0 0 1px #FBFBFB) drop-shadow(0 4px 0 #0B0A0B) drop-shadow(0 0 14px #A03A62); }
+.logo span { font-family: "AmazDooM Right", var(--serif); }
+.logo:hover { color: transparent; background: linear-gradient(#FFF, #FBFBFB 50%, #D0608A) text; }
 
 .strip { display: flex; justify-content: space-around; gap: .5rem; margin: 0; padding: .45rem .5rem; font-size: .75rem; line-height: 1.4; color: #D9D2D6; background: var(--plum); }
 .years { display: none; }

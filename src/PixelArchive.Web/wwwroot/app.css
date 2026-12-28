@@ -3,6 +3,8 @@
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 700; font-display: swap; src: url("fonts/ibm-plex-mono-700.woff2") format("woff2"); }
 @font-face { font-family: "Playfair Display SC"; font-display: swap; src: url("fonts/playfair-display-sc-400.woff2") format("woff2"); }
+@font-face { font-family: "AmazDooM Left"; font-display: swap; src: url("fonts/amazdoom-left.ttf") format("truetype"); }
+@font-face { font-family: "AmazDooM Right"; font-display: swap; src: url("fonts/amazdoom-right.ttf") format("truetype"); }
 
 :root {
     --page: #E5E1E3;
