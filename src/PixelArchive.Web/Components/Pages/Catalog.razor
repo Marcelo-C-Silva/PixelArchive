@@ -4,6 +4,7 @@
 @using PixelArchive.Application.Interfaces
 @using PixelArchive.Application.Services
 @inject GameService GameService
+@inject NavigationManager Navigation
 @inject ILogger<Catalog> Logger
 
 <PageTitle>Catálogo · PixelArchive</PageTitle>
@@ -11,8 +12,20 @@
 <h1>Catálogo</h1>
 
 <form method="get" action="catalogo" class="search" role="search">
-    <input type="search" name="q" value="@Term" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
+    <input type="search" name="q" value="@_filter.Term" maxlength="100" placeholder="Buscar jogo..." aria-label="Buscar jogo" />
+    <select name="plataforma" aria-label="Plataforma">
+        <option value="">Todas as plataformas</option>
+        @foreach (var platform in _platforms)
+        {
+            <option value="@platform.IgdbId" selected="@(platform.IgdbId == _filter.PlatformId)">@platform.Name</option>
+        }
+    </select>
+    <input type="number" name="ano" value="@_filter.Year" min="@GameService.MinYear" max="@GameService.MaxYear" placeholder="Ano" aria-label="Ano de lançamento" />
     <button type="submit">Buscar</button>
+    @if (!_filter.IsEmpty)
+    {
+        <a href="catalogo">Limpar</a>
+    }
 </form>
 
 @if (_error)
@@ -63,9 +76,14 @@ else
 <footer>Dados e capas: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a></footer>
 
 @code {
+    // Texto em vez de número: um valor inválido na URL deve ser ignorado, não derrubar a página.
     [SupplyParameterFromQuery(Name = "q")] private string? Term { get; set; }
-    [SupplyParameterFromQuery(Name = "pagina")] private int? PageNumber { get; set; }
+    [SupplyParameterFromQuery(Name = "ano")] private string? Year { get; set; }
+    [SupplyParameterFromQuery(Name = "plataforma")] private string? Platform { get; set; }
+    [SupplyParameterFromQuery(Name = "pagina")] private string? PageNumber { get; set; }
 
+    private GameFilter _filter = new();
+    private IReadOnlyList<PlatformOption> _platforms = [];
     private GamePage? _result;
     private bool _error;
 
@@ -73,9 +91,14 @@ else
     {
         _result = null;
         _error = false;
+        _filter = GameService.Normalize(new GameFilter(
+            Term,
+            int.TryParse(Year, out var year) ? year : null,
+            long.TryParse(Platform, out var platform) ? platform : null));
         try
         {
-            _result = await GameService.SearchAsync(Term, PageNumber ?? 1);
+            _platforms = await GameService.GetPlatformsAsync();
+            _result = await GameService.SearchAsync(_filter, int.TryParse(PageNumber, out var page) ? page : 1);
         }
         catch (CatalogUnavailableException e)
         {
@@ -84,6 +107,11 @@ else
         }
     }
 
-    private string PageUrl(int page) =>
-        $"catalogo?pagina={page}" + (string.IsNullOrWhiteSpace(Term) ? "" : $"&q={Uri.EscapeDataString(Term)}");
+    private string PageUrl(int page) => Navigation.GetUriWithQueryParameters("catalogo", new Dictionary<string, object?>
+    {
+        ["q"] = _filter.Term,
+        ["plataforma"] = _filter.PlatformId,
+        ["ano"] = _filter.Year,
+        ["pagina"] = page,
+    });
 }

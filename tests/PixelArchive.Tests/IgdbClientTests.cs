@@ -1,6 +1,7 @@
 using System.Net;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
+using PixelArchive.Application.DTOs;
 using PixelArchive.Application.Interfaces;
 using PixelArchive.Application.Services;
 using PixelArchive.Infrastructure.ExternalServices.IGDB;
@@ -46,9 +47,9 @@ public class IgdbClientTests
         var api = new FakeApi((HttpStatusCode.OK, OneGame));
         using var client = Client(api);
 
-        var game = Assert.Single(await client.SearchGamesAsync("chrono", 0, 10));
-        await client.SearchGamesAsync("chrono", 0, 10);
-        await client.SearchGamesAsync("outro", 0, 10);
+        var game = Assert.Single(await client.SearchGamesAsync(new GameFilter("chrono"), 0, 10));
+        await client.SearchGamesAsync(new GameFilter("chrono"), 0, 10);
+        await client.SearchGamesAsync(new GameFilter("outro"), 0, 10);
 
         Assert.Equal(1995, game.ReleaseYear);
         Assert.Equal("https://images.igdb.com/igdb/image/upload/t_cover_big/co1.jpg", game.CoverUrl);
@@ -63,7 +64,7 @@ public class IgdbClientTests
         var api = new FakeApi((HttpStatusCode.Unauthorized, ""), (HttpStatusCode.OK, OneGame));
         using var client = Client(api);
 
-        Assert.Single(await client.SearchGamesAsync("x", 0, 10));
+        Assert.Single(await client.SearchGamesAsync(new GameFilter("x"), 0, 10));
         Assert.Equal(["t1", "t2"], api.Bearers);
     }
 
@@ -71,16 +72,16 @@ public class IgdbClientTests
     public async Task Erro_da_api_e_falta_de_credencial_viram_indisponivel()
     {
         using var broken = Client(new FakeApi((HttpStatusCode.BadRequest, "")));
-        await Assert.ThrowsAsync<CatalogUnavailableException>(() => broken.SearchGamesAsync("x", 0, 10));
+        await Assert.ThrowsAsync<CatalogUnavailableException>(() => broken.SearchGamesAsync(new GameFilter("x"), 0, 10));
 
         using var unconfigured = Client(new FakeApi((HttpStatusCode.OK, OneGame)), secret: "");
-        await Assert.ThrowsAsync<CatalogUnavailableException>(() => unconfigured.SearchGamesAsync("x", 0, 10));
+        await Assert.ThrowsAsync<CatalogUnavailableException>(() => unconfigured.SearchGamesAsync(new GameFilter("x"), 0, 10));
     }
 
     [Fact]
     public void Termo_nao_consegue_sair_das_aspas()
     {
-        var query = IgdbClient.BuildSearchQuery("a\"; limit 500; \\", 0, 10);
+        var query = IgdbClient.BuildSearchQuery(new GameFilter("a\"; limit 500; \\"), 0, 10);
         Assert.Equal(2, query.Count(c => c == '"'));
         Assert.DoesNotContain('\\', query);
     }
@@ -89,7 +90,7 @@ public class IgdbClientTests
     public async Task Pagina_invalida_vira_a_primeira()
     {
         using var client = Client(new FakeApi((HttpStatusCode.OK, OneGame)));
-        var page = await new GameService(client).SearchAsync("  ", -5);
+        var page = await new GameService(client).SearchAsync(new GameFilter("  "), -5);
         Assert.Equal(1, page.Page);
         Assert.False(page.HasNext);
     }
@@ -134,5 +135,46 @@ public class IgdbClientTests
         using var client = Client(new FakeApi((HttpStatusCode.OK, "[]")));
         Assert.Null(await client.GetGameAsync(999));
         Assert.Null(await new GameService(client).GetDetailsAsync(0));
+    }
+
+    [Fact]
+    public void Filtros_entram_na_consulta_sem_esconder_jogos_sem_avaliacao()
+    {
+        var query = IgdbClient.BuildSearchQuery(new GameFilter(Year: 1995, PlatformId: 19), 24, 25);
+
+        Assert.Contains("platforms = (19)", query);
+        Assert.Contains("first_release_date >= 788918400 & first_release_date < 820454400", query);
+        Assert.Contains("sort total_rating_count desc", query);
+        Assert.DoesNotContain("total_rating_count != null", query);
+        Assert.DoesNotContain("search", query);
+    }
+
+    [Fact]
+    public void Pesquisa_por_nome_aceita_filtro_mas_nao_ordenacao()
+    {
+        var query = IgdbClient.BuildSearchQuery(new GameFilter("donkey", PlatformId: 19), 0, 25);
+
+        Assert.StartsWith("search \"donkey\";", query);
+        Assert.Contains("platforms = (19)", query);
+        Assert.DoesNotContain("sort", query);
+    }
+
+    [Theory]
+    [InlineData(1200, -3)]
+    [InlineData(99999, 0)]
+    public void Filtro_invalido_e_ignorado(int year, long platform) =>
+        Assert.True(GameService.Normalize(new GameFilter(" ", year, platform)).IsEmpty);
+
+    [Fact]
+    public async Task Plataformas_ficam_em_ordem_e_em_cache()
+    {
+        var api = new FakeApi((HttpStatusCode.OK, """[{"id":2,"name":"SNES"},{"id":3,"name":"iOS"},{"id":1,"name":"Atari 2600"}]"""));
+        using var client = Client(api);
+
+        await client.GetPlatformsAsync();
+        var platforms = await client.GetPlatformsAsync();
+
+        Assert.Equal(["Atari 2600", "iOS", "SNES"], platforms.Select(p => p.Name));
+        Assert.Equal(1, api.GameCalls);
     }
 }

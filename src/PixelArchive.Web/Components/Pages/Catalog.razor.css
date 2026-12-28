@@ -1,5 +1,8 @@
-.search { display: flex; gap: .5rem; margin: 1rem 0 1.5rem; max-width: 32rem; }
-.search input { flex: 1; min-width: 0; padding: .5rem .75rem; border: 1px solid #8B5CF6; border-radius: 6px; }
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0 1.5rem; }
+.search input, .search select { min-width: 0; padding: .5rem .75rem; border: 1px solid #8B5CF6; border-radius: 6px; background: #fff; }
+.search input[type="search"] { flex: 2 1 14rem; }
+.search select { flex: 1 1 12rem; max-width: 100%; }
+.search input[type="number"] { flex: 0 1 6.5rem; }
 .search button { padding: .5rem 1rem; border: 0; border-radius: 6px; background: #6D3FE0; color: #fff; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }

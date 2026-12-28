@@ -18,6 +18,7 @@ public sealed class IgdbClient(
     public const string HttpClientName = "igdb";
     internal static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
     private static readonly TimeSpan CacheDuration = TimeSpan.FromMinutes(10);
+    private static readonly TimeSpan PlatformsCacheDuration = TimeSpan.FromHours(24);
     private const int MaxAttempts = 3;
 
     // A IGDB aceita 4 requisições por segundo: uma a cada 250 ms.
@@ -30,9 +31,9 @@ public sealed class IgdbClient(
         QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
     });
 
-    public async Task<IReadOnlyList<GameSummary>> SearchGamesAsync(string? term, int offset, int limit, CancellationToken ct = default)
+    public async Task<IReadOnlyList<GameSummary>> SearchGamesAsync(GameFilter filter, int offset, int limit, CancellationToken ct = default)
     {
-        var query = BuildSearchQuery(term, offset, limit);
+        var query = BuildSearchQuery(filter, offset, limit);
         if (cache.TryGetValue(query, out IReadOnlyList<GameSummary>? cached))
             return cached!;
 
@@ -56,16 +57,46 @@ public sealed class IgdbClient(
         return result;
     }
 
-    internal static string BuildSearchQuery(string? term, int offset, int limit)
+    public async Task<IReadOnlyList<PlatformOption>> GetPlatformsAsync(CancellationToken ct = default)
     {
-        const string fields = "fields name,first_release_date,cover.image_id,platforms.name;";
-        // Aspas e barras encerrariam a string da consulta.
-        var safe = term?.Replace("\\", " ").Replace("\"", " ").Trim();
+        const string query = "fields name; sort name asc; limit 500;";
+        if (cache.TryGetValue("platforms", out IReadOnlyList<PlatformOption>? cached))
+            return cached!;
 
-        return string.IsNullOrEmpty(safe)
-            ? $"{fields} where cover != null & total_rating_count != null; sort total_rating_count desc; limit {limit}; offset {offset};"
-            : $"search \"{safe}\"; {fields} where version_parent = null; limit {limit}; offset {offset};";
+        var platforms = await QueryAsync<IgdbPlatform>("platforms", query, ct);
+        IReadOnlyList<PlatformOption> result = platforms
+            .Where(p => p.Name is not null)
+            .Select(p => new PlatformOption(p.Id, p.Name!))
+            .OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        cache.Set("platforms", result, PlatformsCacheDuration);
+        return result;
     }
+
+    internal static string BuildSearchQuery(GameFilter filter, int offset, int limit)
+    {
+        // Aspas e barras encerrariam a string da consulta.
+        var term = filter.Term?.Replace("\\", " ").Replace("\"", " ").Trim();
+        var hasTerm = !string.IsNullOrEmpty(term);
+
+        List<string> where = ["version_parent = null"];
+        if (filter.PlatformId is { } platform)
+            where.Add($"platforms = ({platform})");
+        if (filter.Year is { } year)
+            where.Add($"first_release_date >= {UnixYear(year)} & first_release_date < {UnixYear(year + 1)}");
+        // Sem filtro nenhum é a vitrine: só jogos com capa e avaliações.
+        if (filter.IsEmpty)
+            where.Add("cover != null & total_rating_count != null");
+
+        return (hasTerm ? $"search \"{term}\"; " : "")
+            + "fields name,first_release_date,cover.image_id,platforms.name; "
+            + $"where {string.Join(" & ", where)}; "
+            // A IGDB não aceita ordenar uma pesquisa por nome: ela já vem por relevância.
+            + (hasTerm ? "" : "sort total_rating_count desc; ")
+            + $"limit {limit}; offset {offset};";
+    }
+
+    private static long UnixYear(int year) => new DateTimeOffset(year, 1, 1, 0, 0, 0, TimeSpan.Zero).ToUnixTimeSeconds();
 
     private async Task<List<T>> QueryAsync<T>(string endpoint, string query, CancellationToken ct)
     {
@@ -155,5 +186,6 @@ public sealed class IgdbClient(
     private record IgdbReleaseDate(long? Date, string? Human);
     private record IgdbImage(string? ImageId);
     private record IgdbInvolvedCompany(bool Developer, bool Publisher, IgdbNamed? Company);
+    private record IgdbPlatform(long Id, string? Name);
     private record IgdbNamed(string? Name);
 }
