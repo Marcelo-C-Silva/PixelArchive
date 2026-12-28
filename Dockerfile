@@ -14,7 +14,8 @@ COPY --from=build /publish .
 
 # O jogo do dia muda à meia-noite de Brasília.
 ENV TZ=America/Sao_Paulo
-ENV ASPNETCORE_HTTP_PORTS=8080
-EXPOSE 8080
-USER $APP_UID
-ENTRYPOINT ["dotnet", "PixelArchive.Web.dll"]
+
+# Usa a porta da variável PORT, se a hospedagem definir uma; senão, a 80 (padrão da Vercel).
+# Roda como root porque algumas hospedagens só deixam o root abrir a porta 80.
+EXPOSE 80
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_HTTP_PORTS=${PORT:-80} exec dotnet PixelArchive.Web.dll"]
