@@ -1,0 +1,60 @@
+@page "/linha-do-tempo"
+@using PixelArchive.Application.DTOs
+@using PixelArchive.Application.Services
+
+<PageTitle>Linha do tempo · PixelArchive</PageTitle>
+
+<h1>Linha do tempo</h1>
+<p>Os marcos que fizeram a história dos videogames, pelo ano do primeiro lançamento.</p>
+
+<nav class="jump" aria-label="Décadas">
+    @foreach (var decade in Decades)
+    {
+        <a href="linha-do-tempo#anos-@decade.Key">@decade.Key</a>
+    }
+</nav>
+
+@foreach (var decade in Decades)
+{
+    <section id="anos-@decade.Key">
+        <h2>Anos @decade.Key</h2>
+        <ol>
+            @foreach (var milestone in decade)
+            {
+                <li class="@milestone.Kind.ToString().ToLowerInvariant()">
+                    <article class="pixel-card">
+                        <p class="meta"><span class="year">@milestone.Year</span> @Label(milestone.Kind)</p>
+                        <h3>
+                            @if (Link(milestone) is { } href)
+                            {
+                                <a class="cover-link" href="@href">@milestone.Title</a>
+                            }
+                            else
+                            {
+                                @milestone.Title
+                            }
+                        </h3>
+                        <p>@milestone.Text</p>
+                    </article>
+                </li>
+            }
+        </ol>
+    </section>
+}
+
+<p class="note">Seleção e textos do PixelArchive. Fatos conferidos na <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipédia em inglês</a> em dezembro de 2026.</p>
+
+@code {
+    private static readonly IReadOnlyList<IGrouping<int, Milestone>> Decades =
+        Timeline.Milestones.GroupBy(m => m.Decade).ToList();
+
+    private static string Label(MilestoneKind kind) => kind switch
+    {
+        MilestoneKind.Game => "Jogo",
+        MilestoneKind.Console => "Console",
+        _ => "Mercado",
+    };
+
+    private static string? Link(Milestone m) =>
+        m.GameId is { } id ? $"jogo/{id}" : m.Generation is { } n ? $"consoles#geracao-{n}" : null;
+}

@@ -2,7 +2,7 @@
 
 Museu digital de videogames: catálogo pesquisável de jogos, com capas, anos e plataformas vindos da [IGDB](https://www.igdb.com).
 
-> MVP completo: busca, filtros por ano e plataforma, detalhes do jogo e consoles por geração.
+> MVP completo: busca, filtros por ano e plataforma, detalhes do jogo e consoles por geração. Também tem uma linha do tempo com os marcos da história dos videogames.
 
 ## Tecnologias
 
