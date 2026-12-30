@@ -46,8 +46,8 @@ else if (_game is not null)
 
     @if (_game.Screenshots.Count > 0)
     {
-        <h2>Imagens do jogo</h2>
-        <div class="shots">
+        <h2 class="shots-title">Imagens do jogo</h2>
+        <div class="shots" data-shots>
             @for (var i = 0; i < _game.Screenshots.Count; i++)
             {
                 var shot = _game.Screenshots[i];
@@ -56,6 +56,17 @@ else if (_game is not null)
                 </a>
             }
         </div>
+
+        @* Quem abre e controla é o js/imagens.js. Sem ele, o clique abre a imagem em outra aba. *@
+        <dialog class="viewer" data-viewer aria-label="Imagens de @_game.Name">
+            <div class="stage"><img alt="" /></div>
+            <div class="controls">
+                <button class="btn" type="button" data-viewer-step="-1" aria-label="Imagem anterior">←</button>
+                <span data-viewer-count aria-live="polite"></span>
+                <button class="btn" type="button" data-viewer-step="1" aria-label="Próxima imagem">→</button>
+                <button class="btn" type="button" data-viewer-close>Fechar</button>
+            </div>
+        </dialog>
     }
 }
 

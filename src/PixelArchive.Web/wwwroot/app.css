@@ -41,6 +41,8 @@ a { color: inherit; text-underline-offset: 3px; }
 a:hover { color: var(--paper); background: var(--navy); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 [hidden] { display: none !important; }
+/* A página não rola atrás do visualizador de imagens. */
+:root:has(dialog[open]) { overflow: hidden; }
 
 /* Caixa branca simples. */
 .box { min-width: 0; padding: 1rem; border: 2px solid var(--line); background: var(--paper); }
