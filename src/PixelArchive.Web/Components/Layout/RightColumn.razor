@@ -27,9 +27,10 @@
 
 <h2 class="plate">selos</h2>
 <div class="side stamps">
-    @foreach (var (name, alt) in Stamps)
+    @foreach (var (name, alt, href) in Stamps)
     {
-        <RetroGif Name="@($"selos/{name}")" Width="88" Height="31" Alt="@alt" />
+        var external = href.StartsWith("https://");
+        <a href="@href" target="@(external ? "_blank" : null)" rel="@(external ? "noopener" : null)"><RetroGif Name="@($"selos/{name}")" Width="88" Height="31" Alt="@alt" /></a>
     }
 </div>
 
@@ -45,32 +46,33 @@
         ("28/12/2026", "Filtros por ano e plataforma", "catalogo"),
     ];
 
-    // Botões 88x31 da época. A origem está em wwwroot/gifs/ORIGEM.txt.
-    private static readonly (string Name, string Alt)[] Stamps =
+    // Botões 88x31 da época. Jogos e consoles levam ao acervo; o resto, a sites de fora.
+    // A origem das imagens está em wwwroot/gifs/ORIGEM.txt.
+    private static readonly (string Name, string Alt, string Href)[] Stamps =
     [
-        ("netscape_now3", "Netscape Now!"),
-        ("a2600now", "Atari 2600"),
-        ("half-life", "Half-Life"),
-        ("winamp2", "Winamp"),
-        ("dreamcast", "Dreamcast"),
-        ("geocities", "GeoCities"),
-        ("quakenow", "Quake"),
-        ("icq", "ICQ"),
-        ("n64", "Nintendo 64"),
-        ("iexplorer", "Internet Explorer"),
-        ("sega_online", "Sega Online"),
-        ("amiga_power", "Amiga Power"),
-        ("doombut", "Doom"),
-        ("firefox3", "Firefox"),
-        ("psxlink", "PlayStation"),
-        ("y2k", "Y2K"),
-        ("spaceinvaders", "Space Invaders"),
-        ("linuxnow", "Linux Now!"),
-        ("cs", "Counter-Strike"),
-        ("best_viewed_with_eyes", "Melhor visto com os olhos"),
-        ("pokemon", "Pokémon"),
-        ("winxp", "Windows XP"),
-        ("sonic2000now", "Sonic 2000"),
-        ("geocities_area_51", "GeoCities Area 51"),
+        ("netscape_now3", "Netscape Now!", "https://pt.wikipedia.org/wiki/Netscape_Navigator"),
+        ("a2600now", "Atari 2600", "catalogo?plataforma=59"),
+        ("half-life", "Half-Life", "catalogo?q=half-life"),
+        ("winamp2", "Winamp", "https://webamp.org/"),
+        ("dreamcast", "Dreamcast", "catalogo?plataforma=23"),
+        ("geocities", "GeoCities", "https://geocities.restorativland.org/"),
+        ("quakenow", "Quake", "catalogo?q=quake"),
+        ("icq", "ICQ", "https://pt.wikipedia.org/wiki/ICQ"),
+        ("n64", "Nintendo 64", "catalogo?plataforma=4"),
+        ("iexplorer", "Internet Explorer", "https://pt.wikipedia.org/wiki/Internet_Explorer"),
+        ("sega_online", "Sega Online", "catalogo?plataforma=29"),
+        ("amiga_power", "Amiga Power", "catalogo?plataforma=16"),
+        ("doombut", "Doom", "jogo/673"),
+        ("firefox3", "Firefox", "https://www.firefox.com/"),
+        ("psxlink", "PlayStation", "catalogo?plataforma=7"),
+        ("y2k", "Y2K", "https://pt.wikipedia.org/wiki/Bug_do_mil%C3%AAnio"),
+        ("spaceinvaders", "Space Invaders", "jogo/3601"),
+        ("linuxnow", "Linux Now!", "https://pt.wikipedia.org/wiki/Linux"),
+        ("cs", "Counter-Strike", "catalogo?q=counter-strike"),
+        ("best_viewed_with_eyes", "Melhor visto com os olhos", "https://anybrowser.org/campaign/"),
+        ("pokemon", "Pokémon", "catalogo?q=pokemon"),
+        ("winxp", "Windows XP", "https://pt.wikipedia.org/wiki/Windows_XP"),
+        ("sonic2000now", "Sonic 2000", "catalogo?q=sonic"),
+        ("geocities_area_51", "GeoCities Area 51", "https://geocities.restorativland.org/Area51/"),
     ];
 }
