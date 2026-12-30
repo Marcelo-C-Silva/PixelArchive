@@ -3,5 +3,5 @@ img, .no-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4;
 .info { padding: .5rem; font-size: .8rem; line-height: 1.35; }
 h3 { margin: 0 0 .25rem; font-size: .88rem; }
 p { margin: 0; }
-.year { color: var(--wine); font-weight: 700; }
+.year { color: var(--blue); font-weight: 700; }
 .platforms { font-size: .75rem; color: var(--muted); }

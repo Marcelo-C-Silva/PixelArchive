@@ -1,9 +1,9 @@
 ul { margin: 0; padding: 0; list-style: none; }
 .plate { display: none; }
-.tree { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 2px solid var(--plum); font-size: .85rem; }
+.tree { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 2px solid var(--navy); font-size: .85rem; }
 .tree ul { display: none; }
 .tree ::deep a { display: flex; align-items: center; min-height: 44px; padding: .2rem .6rem; border: 1px dotted var(--line); background: var(--paper); text-decoration: none; }
-.tree ::deep a:hover, .tree ::deep a.active { background: var(--plum); color: var(--paper); }
+.tree ::deep a:hover, .tree ::deep a.active { background: var(--navy) var(--gloss); color: var(--paper); }
 .tree ::deep a.active::before { content: "►\FE0E"; margin-right: .5em; }
 
 @media (min-width: 760px) {
