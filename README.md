@@ -197,4 +197,6 @@ Fontes: [IBM Plex Mono](https://github.com/IBM/plex) e [Playfair Display SC](htt
 
 GIFs de páginas antigas do GeoCities, via [GifCities](https://gifcities.org), do Internet Archive. A origem de cada um está em `src/PixelArchive.Web/wwwroot/gifs/ORIGEM.txt`.
 
+Selos 88x31 da [The 88x31 GIF Collection](https://cyber.dabamos.de/88x31/), que permite copiar os botões. As marcas e os personagens são dos seus donos.
+
 Músicas do [OpenGameArt](https://opengameart.org), sob CC0, CC BY 3.0 ou CC BY 4.0. O autor, a origem e a licença de cada uma estão em `src/PixelArchive.Web/Components/Shared/Playlist.cs` e aparecem no rodapé do site.

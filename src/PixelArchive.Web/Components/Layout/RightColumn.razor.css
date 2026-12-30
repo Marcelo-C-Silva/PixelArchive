@@ -9,11 +9,8 @@ li { margin-bottom: .7rem; }
 li a { display: block; }
 .new { margin-left: .5ch; padding: 0 .3rem; background: var(--wine); color: var(--paper); font-size: .75rem; }
 
-/* Os botões 88x31 da época, desenhados em CSS. */
-.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-.badge { display: grid; place-content: center; width: 136px; height: 46px; border: 2px outset var(--mauve); background: linear-gradient(#FFF, var(--lilac)); color: var(--ink); font-size: .72rem; line-height: 1.25; text-align: center; text-decoration: none; }
-.badge.inverse { background: linear-gradient(var(--line), var(--ink)); color: var(--paper); }
-a.badge:hover { background: var(--wine); color: var(--paper); }
+/* Espaço lateral menor, para caberem dois selos por linha na coluna de 190px. */
+.stamps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: .5rem 2px; line-height: 0; }
 
 @media (min-width: 760px) {
     .search { display: block; }

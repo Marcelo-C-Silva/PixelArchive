@@ -26,21 +26,51 @@
 </div>
 
 <h2 class="plate">selos</h2>
-<div class="side badges">
-    <a class="badge" href="https://www.igdb.com" target="_blank" rel="noopener"><b>IGDB</b> dados &amp; capas</a>
-    <a class="badge inverse" href="https://github.com/Marcelo-C-Silva/PixelArchive" target="_blank" rel="noopener">código no <b>GitHub</b></a>
-    <span class="badge inverse">feito com <b>.NET 10</b></span>
-    <span class="badge"><b>100%</b> mobile friendly!</span>
+<div class="side stamps">
+    @foreach (var (name, alt) in Stamps)
+    {
+        <RetroGif Name="@($"selos/{name}")" Width="88" Height="31" Alt="@alt" />
+    }
 </div>
 
 @code {
     // Do mais novo para o mais antigo.
     private static readonly (string Date, string Text, string Href)[] Updates =
     [
+        ("30/12/2026", "Coleção de selos 88x31 dos anos 90 e 2000", ""),
         ("30/12/2026", "Player com músicas no clima dos anos 2000", ""),
         ("28/12/2026", "Visual novo, com GIFs do tempo do GeoCities", ""),
         ("28/12/2026", "Linha do tempo com 34 marcos", "linha-do-tempo"),
         ("28/12/2026", "Consoles separados por geração", "consoles"),
         ("28/12/2026", "Filtros por ano e plataforma", "catalogo"),
+    ];
+
+    // Botões 88x31 da época. A origem está em wwwroot/gifs/ORIGEM.txt.
+    private static readonly (string Name, string Alt)[] Stamps =
+    [
+        ("netscape_now3", "Netscape Now!"),
+        ("a2600now", "Atari 2600"),
+        ("half-life", "Half-Life"),
+        ("winamp2", "Winamp"),
+        ("dreamcast", "Dreamcast"),
+        ("geocities", "GeoCities"),
+        ("quakenow", "Quake"),
+        ("icq", "ICQ"),
+        ("n64", "Nintendo 64"),
+        ("iexplorer", "Internet Explorer"),
+        ("sega_online", "Sega Online"),
+        ("amiga_power", "Amiga Power"),
+        ("doombut", "Doom"),
+        ("firefox3", "Firefox"),
+        ("psxlink", "PlayStation"),
+        ("y2k", "Y2K"),
+        ("spaceinvaders", "Space Invaders"),
+        ("linuxnow", "Linux Now!"),
+        ("cs", "Counter-Strike"),
+        ("best_viewed_with_eyes", "Melhor visto com os olhos"),
+        ("pokemon", "Pokémon"),
+        ("winxp", "Windows XP"),
+        ("sonic2000now", "Sonic 2000"),
+        ("geocities_area_51", "GeoCities Area 51"),
     ];
 }
