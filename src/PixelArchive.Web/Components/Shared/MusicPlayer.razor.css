@@ -1,0 +1,46 @@
+.body { display: grid; grid-template: "screen screen screen screen" auto "progress progress progress progress" auto "time time time time" auto "previous play next shuffle" auto / 1fr 1.4fr 1fr 1fr; gap: .5rem .3rem; margin: 0 0 .9rem; padding: .75rem; border: 2px solid var(--plum); border-top: 0; background: var(--paper); font-size: .85rem; }
+
+.screen { grid-area: screen; display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.track { display: grid; min-width: 0; margin: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.track span { color: var(--muted); font-size: .75rem; }
+
+.disc { flex: none; width: 40px; height: 40px; animation: spin 2.4s steps(16) infinite paused; }
+.is-playing .disc { animation-play-state: running; }
+/* Segue o botão "parar animações" do site. */
+:root[data-motion="off"] .disc { animation: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
+
+.progress { grid-area: progress; height: 12px; border: 2px solid var(--line); background: #FFF; }
+.progress span { display: block; width: 0; height: 100%; background: var(--wine); }
+.time { grid-area: time; font-size: .75rem; text-align: right; white-space: nowrap; }
+
+button { display: grid; place-items: center; min-width: 0; height: 44px; padding: 0; border: 2px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); cursor: pointer; }
+button:hover { background: var(--lilac); }
+button:active, button[aria-pressed="true"] { background: var(--plum); color: var(--paper); }
+button svg { width: 16px; height: 16px; fill: currentColor; shape-rendering: crispEdges; }
+.previous { grid-area: previous; }
+.play { grid-area: play; }
+.next { grid-area: next; }
+.shuffle { grid-area: shuffle; }
+.expand, .close, .icon-pause, .is-playing .icon-play { display: none; }
+.is-playing .icon-pause { display: block; }
+
+/* Barra do celular: uma linha, que se abre para mostrar os outros controles. */
+@media (max-width: 759.98px) {
+    .is-bar { position: fixed; inset: auto 0 0; z-index: 900; border-top: 2px solid var(--plum); background: var(--paper); padding-bottom: env(safe-area-inset-bottom); }
+    .is-bar .plate { display: none; }
+    .is-bar .body { grid-template: "progress progress progress progress" auto "screen play next expand" auto / minmax(0, 1fr) 44px 44px 44px; align-items: center; gap: .25rem; margin: 0; padding: 0 .4rem .25rem; border: 0; }
+    .is-bar .progress { height: 4px; margin: 0 -.4rem; border: 0; background: var(--lilac); }
+    .is-bar .disc { width: 36px; height: 36px; }
+    .is-bar .track > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .is-bar button { border-color: transparent; }
+    .is-bar .expand { display: grid; grid-area: expand; }
+    .is-bar .previous, .is-bar .shuffle, .is-bar .time { display: none; }
+
+    .is-bar.is-expanded .body { grid-template: "progress progress progress progress" auto "time previous shuffle close" auto "screen play next expand" auto / minmax(0, 1fr) 44px 44px 44px; }
+    .is-bar.is-expanded .previous, .is-bar.is-expanded .shuffle, .is-bar.is-expanded .close { display: grid; }
+    .is-bar.is-expanded .close { grid-area: close; }
+    .is-bar.is-expanded .time { display: block; padding-left: .25rem; text-align: left; }
+    .is-bar.is-expanded .expand svg { transform: rotate(180deg); }
+}

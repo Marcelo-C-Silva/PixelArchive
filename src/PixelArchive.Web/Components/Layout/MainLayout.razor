@@ -29,6 +29,16 @@
         Dados e imagens: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a><br />
         GIFs: <a href="https://gifcities.org" target="_blank" rel="noopener">GifCities</a>, do Internet Archive<br />
         Fonte do logo: <a href="https://www.dafont.com/amazdoom.font" target="_blank" rel="noopener">AmazDooM</a>, de Amazingmax (CC BY-NC 3.0)
+        <details>
+            <summary>Músicas: créditos e licenças</summary>
+            <ul>
+                @foreach (var track in Playlist.Tracks)
+                {
+                    <li><a href="@track.Source" target="_blank" rel="noopener">@track.Title</a>, de @track.Artist (<a href="@track.LicenseUrl" target="_blank" rel="noopener">@track.License</a>)</li>
+                }
+            </ul>
+            O volume foi igualado e os arquivos foram recomprimidos. Home Menu e Title Screen se repetem quatro vezes.
+        </details>
     </footer>
 </div>
 
