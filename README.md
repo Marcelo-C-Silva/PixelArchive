@@ -29,7 +29,7 @@ Museu digital de videogames: catálogo pesquisável de jogos, com capas, anos e 
 | Consoles | `/consoles` | Consoles de mesa e portáteis, separados por geração |
 | Linha do tempo | `/linha-do-tempo` | Marcos da história dos videogames, por década |
 
-Todas as páginas têm um player com músicas no clima dos anos 2000 (drum and bass, breakbeat, menus de videogame), que começa sozinho, em ordem aleatória, e continua tocando ao navegar pelo site. Quando o navegador bloqueia o som automático, a música começa no primeiro clique ou tecla. Quem clica em parar não ouve de novo até clicar em tocar. Para trocar as faixas, coloque os arquivos em `src/PixelArchive.Web/wwwroot/music` e edite `src/PixelArchive.Web/Components/Shared/Playlist.cs`.
+Todas as páginas têm um player com músicas no clima dos anos 2000 (drum and bass, breakbeat, trip hop, eletrônica sombria), que começa sozinho, em ordem aleatória, e continua tocando ao navegar pelo site. Quando o navegador bloqueia o som automático, a música começa no primeiro clique ou tecla. Quem clica em parar não ouve de novo até clicar em tocar. Para trocar as faixas, coloque os arquivos em `src/PixelArchive.Web/wwwroot/music` e edite `src/PixelArchive.Web/Components/Shared/Playlist.cs`.
 
 Os resumos dos jogos aparecem em inglês, como vêm da IGDB.
 
@@ -197,4 +197,4 @@ Fontes: [IBM Plex Mono](https://github.com/IBM/plex) e [Playfair Display SC](htt
 
 GIFs de páginas antigas do GeoCities, via [GifCities](https://gifcities.org), do Internet Archive. A origem de cada um está em `src/PixelArchive.Web/wwwroot/gifs/ORIGEM.txt`.
 
-Músicas do [OpenGameArt](https://opengameart.org), sob CC0 ou CC BY 4.0. O autor, a origem e a licença de cada uma estão em `src/PixelArchive.Web/Components/Shared/Playlist.cs` e aparecem no rodapé do site.
+Músicas do [OpenGameArt](https://opengameart.org), sob CC0, CC BY 3.0 ou CC BY 4.0. O autor, a origem e a licença de cada uma estão em `src/PixelArchive.Web/Components/Shared/Playlist.cs` e aparecem no rodapé do site.

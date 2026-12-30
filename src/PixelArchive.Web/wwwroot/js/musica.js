@@ -11,13 +11,15 @@
 
     // O <audio> fica fora da página, então a música continua quando o Blazor troca o conteúdo.
     const audio = new Audio();
-    audio.preload = 'none';
 
     // O armazenamento pode estar bloqueado no navegador: a escolha vale até recarregar.
     const key = 'musica';
     const save = choice => { try { localStorage.setItem(key, choice); } catch { } };
     let stopped = false;
     try { stopped = localStorage.getItem(key) === 'off'; } catch { }
+
+    // Baixa a faixa junto com a página, para tocar sem espera. Quem parou a música não gasta internet com ela.
+    audio.preload = stopped ? 'none' : 'auto';
 
     const restartThreshold = 3;
     const history = [];

@@ -34,10 +34,10 @@
             <ul>
                 @foreach (var track in Playlist.Tracks)
                 {
-                    <li><a href="@track.Source" target="_blank" rel="noopener">@track.Title</a>, de @track.Artist (<a href="@track.LicenseUrl" target="_blank" rel="noopener">@track.License</a>)</li>
+                    <li><a href="@track.Source" target="_blank" rel="noopener">@track.Title</a>, de @track.Artist@(track.ArtistSite is null ? "" : $", {track.ArtistSite}") (<a href="@track.LicenseUrl" target="_blank" rel="noopener">@track.License</a>)</li>
                 }
             </ul>
-            O volume foi igualado e os arquivos foram recomprimidos. Home Menu e Title Screen se repetem quatro vezes.
+            O volume foi igualado, os arquivos foram recomprimidos e o silêncio do começo e do fim de algumas faixas foi cortado.
         </details>
     </footer>
 </div>
