@@ -1,4 +1,5 @@
-// Player de música (Components/Shared/MusicPlayer.razor). A música só começa quando a pessoa clica em tocar.
+// Player de música (Components/Shared/MusicPlayer.razor). A música começa sozinha, em ordem aleatória;
+// quem clica em parar não ouve de novo até clicar em tocar, mesmo em outra visita.
 (() => {
     const player = document.querySelector('[data-player]');
     if (!player) return;
@@ -12,10 +13,16 @@
     const audio = new Audio();
     audio.preload = 'none';
 
+    // O armazenamento pode estar bloqueado no navegador: a escolha vale até recarregar.
+    const key = 'musica';
+    const save = choice => { try { localStorage.setItem(key, choice); } catch { } };
+    let stopped = false;
+    try { stopped = localStorage.getItem(key) === 'off'; } catch { }
+
     const restartThreshold = 3;
     const history = [];
     let index = 0;
-    let shuffle = false;
+    let shuffle = true;
     let wantsToPlay = false;
 
     function formatTime(seconds) {
@@ -53,25 +60,49 @@
         showTime();
     }
 
-    function play() {
+    // Os navegadores costumam bloquear som antes do primeiro clique ou tecla: aí a música começa nele.
+    function onFirstGesture(event) {
+        // No player, a tecla já aciona o botão em foco.
+        if (event.type === 'keydown' && player.contains(event.target)) return;
+        start();
+    }
+
+    function waitForGesture(waiting) {
+        const change = waiting ? 'addEventListener' : 'removeEventListener';
+        document[change]('click', onFirstGesture);
+        document[change]('keydown', onFirstGesture);
+    }
+
+    function start() {
         // Depois de um erro, recarrega a faixa para tentar de novo.
         if (audio.error) load(index);
+        waitForGesture(false);
         wantsToPlay = true;
         player.classList.add('is-bar');
         audio.play().catch(error => {
             // AbortError só indica que a faixa foi trocada antes de começar a tocar.
-            if (error.name !== 'AbortError') fail();
+            if (error.name === 'AbortError') return;
+            if (error.name !== 'NotAllowedError') return fail();
+            wantsToPlay = false;
+            waitForGesture(true);
         });
     }
 
+    function play() {
+        save('on');
+        start();
+    }
+
     function pause() {
+        save('off');
+        waitForGesture(false);
         wantsToPlay = false;
         audio.pause();
     }
 
     function goTo(nextIndex) {
         load(nextIndex);
-        if (wantsToPlay) play();
+        if (wantsToPlay) start();
     }
 
     function next() {
@@ -129,7 +160,8 @@
         }
     }
 
-    load(0);
+    load(Math.floor(Math.random() * tracks.length));
     player.classList.add('is-bar');
     player.hidden = false;
+    if (!stopped) start();
 })();
