@@ -7,11 +7,11 @@ form { display: grid; gap: .5rem; }
 ul { margin: 0; padding: 0; list-style: none; }
 li { margin-bottom: .7rem; }
 li a { display: block; }
-.new { margin-left: .5ch; padding: 0 .3rem; background: var(--wine); color: var(--paper); font-size: .75rem; }
+.new { margin-left: .5ch; padding: 0 .3rem; background: var(--blue); color: var(--paper); font-size: .75rem; }
 
 /* Espaço lateral menor, para caberem dois selos por linha na coluna de 190px. */
 .stamps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: .5rem 2px; line-height: 0; }
-.stamps a:hover { outline: 2px solid var(--wine); background: none; }
+.stamps a:hover { outline: 2px solid var(--blue); background: none; }
 
 @media (min-width: 760px) {
     .search { display: block; }

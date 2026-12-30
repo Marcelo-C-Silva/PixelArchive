@@ -1,4 +1,4 @@
-.body { display: grid; grid-template: "screen screen screen screen" auto "progress progress progress progress" auto "time time time time" auto "previous play next shuffle" auto / 1fr 1.4fr 1fr 1fr; gap: .5rem .3rem; margin: 0 0 .9rem; padding: .75rem; border: 2px solid var(--plum); border-top: 0; background: var(--paper); font-size: .85rem; }
+.body { display: grid; grid-template: "screen screen screen screen" auto "progress progress progress progress" auto "time time time time" auto "previous play next shuffle" auto / 1fr 1.4fr 1fr 1fr; gap: .5rem .3rem; margin: 0 0 .9rem; padding: .75rem; border: 2px solid var(--navy); border-top: 0; background: var(--paper); font-size: .85rem; }
 
 .screen { grid-area: screen; display: flex; align-items: center; gap: .6rem; min-width: 0; }
 .track { display: grid; min-width: 0; margin: 0; line-height: 1.25; overflow-wrap: anywhere; }
@@ -12,12 +12,12 @@
 @media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
 
 .progress { grid-area: progress; height: 12px; border: 2px solid var(--line); background: #FFF; }
-.progress span { display: block; width: 0; height: 100%; background: var(--wine); }
+.progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--blue), var(--glow)); }
 .time { grid-area: time; font-size: .75rem; text-align: right; white-space: nowrap; }
 
-button { display: grid; place-items: center; min-width: 0; height: 44px; padding: 0; border: 2px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); cursor: pointer; }
-button:hover { background: var(--lilac); }
-button:active, button[aria-pressed="true"] { background: var(--plum); color: var(--paper); }
+button { display: grid; place-items: center; min-width: 0; height: 44px; padding: 0; border: 2px solid var(--line); border-radius: 0; background: var(--paper) var(--chrome); color: var(--ink); cursor: pointer; }
+button:hover { background: var(--ice); }
+button:active, button[aria-pressed="true"] { background: var(--navy) var(--gloss); color: var(--paper); }
 button svg { width: 16px; height: 16px; fill: currentColor; shape-rendering: crispEdges; }
 .previous { grid-area: previous; }
 .play { grid-area: play; }
@@ -28,10 +28,10 @@ button svg { width: 16px; height: 16px; fill: currentColor; shape-rendering: cri
 
 /* Barra do celular: uma linha, que se abre para mostrar os outros controles. */
 @media (max-width: 759.98px) {
-    .is-bar { position: fixed; inset: auto 0 0; z-index: 900; border-top: 2px solid var(--plum); background: var(--paper); padding-bottom: env(safe-area-inset-bottom); }
+    .is-bar { position: fixed; inset: auto 0 0; z-index: 900; border-top: 2px solid var(--navy); background: var(--paper); padding-bottom: env(safe-area-inset-bottom); }
     .is-bar .plate { display: none; }
     .is-bar .body { grid-template: "progress progress progress progress" auto "screen play next expand" auto / minmax(0, 1fr) 44px 44px 44px; align-items: center; gap: .25rem; margin: 0; padding: 0 .4rem .25rem; border: 0; }
-    .is-bar .progress { height: 4px; margin: 0 -.4rem; border: 0; background: var(--lilac); }
+    .is-bar .progress { height: 4px; margin: 0 -.4rem; border: 0; background: var(--ice); }
     .is-bar .disc { width: 36px; height: 36px; }
     .is-bar .track > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .is-bar button { border-color: transparent; }

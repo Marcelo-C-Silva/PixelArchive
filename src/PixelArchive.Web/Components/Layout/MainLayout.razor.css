@@ -1,22 +1,22 @@
 .page { position: relative; max-width: 1080px; margin: 0 auto; }
 
-.banner { position: relative; display: grid; place-items: center; height: 150px; overflow: hidden; border-bottom: 2px solid var(--mauve); background: radial-gradient(ellipse at 50% 60%, #4A2032, #171517 70%); }
+.banner { position: relative; display: grid; place-items: center; height: 150px; overflow: hidden; border-bottom: 2px solid var(--steel); background: radial-gradient(ellipse at 50% 60%, #1F4678, #0A101C 70%); }
 /* Cor de reserva, para o logo não sumir onde o degradê não funciona. */
-.logo { padding: .25em .1em 0; font: 400 clamp(4rem, 23vw, 12.5rem)/.7 "AmazDooM Left", var(--serif); white-space: nowrap; text-decoration: none; color: #D9D2D6; background: none; filter: drop-shadow(0 0 1px #FBFBFB) drop-shadow(0 4px 0 #0B0A0B) drop-shadow(0 0 14px #A03A62); }
+.logo { padding: .25em .1em 0; font: 400 clamp(4rem, 23vw, 12.5rem)/.7 "AmazDooM Left", var(--serif); white-space: nowrap; text-decoration: none; color: #D3DEEA; background: none; filter: drop-shadow(0 0 1px #FFF) drop-shadow(0 4px 0 #050912) drop-shadow(0 0 14px #2F8FE0); }
 .logo span { font-family: "AmazDooM Right", var(--serif); }
 /* Degradê recortado no texto. O Chrome só aceita "text" dentro de background a partir do 120, e antes disso exige o -webkit-. */
 @supports (-webkit-background-clip: text) or (background-clip: text) {
-    .logo { color: transparent; background-image: linear-gradient(#FBFBFB, #D9D2D6 50%, #A03A62); -webkit-background-clip: text; background-clip: text; }
-    .logo:hover { background-image: linear-gradient(#FFF, #FBFBFB 50%, #D0608A); }
+    .logo { color: transparent; background-image: linear-gradient(#FFF 15%, #A9BFD6 48%, #35506F 53%, #9FC4E6 75%, #F2F8FE); -webkit-background-clip: text; background-clip: text; }
+    .logo:hover { background-image: linear-gradient(#FFF 15%, #CFE4F8 48%, #2B6FB3 53%, #9FD6FF 75%, #FFF); }
 }
 
-.strip { display: flex; justify-content: space-around; gap: .5rem; margin: 0; padding: .45rem .5rem; font-size: .75rem; line-height: 1.4; color: #D9D2D6; background: var(--plum); }
+.strip { display: flex; justify-content: space-around; gap: .5rem; margin: 0; padding: .45rem .5rem; font-size: .75rem; line-height: 1.4; color: #E3ECF5; background: var(--navy) var(--gloss); }
 .years { display: none; }
 
 .columns { display: grid; gap: .9rem; padding: .75rem .6rem; }
 main { display: grid; gap: .9rem; align-content: start; min-width: 0; }
 aside, .nav { min-width: 0; }
-footer { color: #D9D2D6; padding: .5rem 1rem 1.5rem; text-align: center; font-size: .85rem; }
+footer { color: #D3DEEA; padding: .5rem 1rem 1.5rem; text-align: center; font-size: .85rem; }
 summary { cursor: pointer; }
 footer ul { margin: .5rem 0; padding: 0; list-style: none; }
 

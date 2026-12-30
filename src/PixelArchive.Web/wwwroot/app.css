@@ -1,4 +1,4 @@
-/* Cinza, preto, branco e ameixa, feito primeiro para o celular: o CSS base é o de uma coluna,
+/* Metálico e futurista, no estilo Y2K: cromado, azul-gelo e preto azulado. Feito primeiro para o celular: o CSS base é o de uma coluna,
    e as telas maiores ganham colunas nos @media (min-width). */
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 700; font-display: swap; src: url("fonts/ibm-plex-mono-700.woff2") format("woff2"); }
@@ -7,22 +7,26 @@
 @font-face { font-family: "AmazDooM Right"; font-display: swap; src: url("fonts/amazdoom-right.ttf") format("truetype"); }
 
 :root {
-    --page: #E5E1E3;
-    --paper: #FBFBFB;
-    --ink: #171517;
-    --line: #494149;
-    --plum: #2C1821;
-    --wine: #6B2B45;
-    --mauve: #B5AAB1;
-    --lilac: #C6C1CB;
-    --muted: #645B63;
+    --page: #D3DCE7;
+    --paper: #EFF3F8;
+    --ink: #0B1220;
+    --line: #56677E;
+    --navy: #14294A;
+    --blue: #0B55A8;
+    --steel: #A9B9CC;
+    --ice: #C6DAEE;
+    --muted: #47566A;
+    --glow: #58BEFF;
+    /* O corte no meio do degradê é o reflexo do metal. */
+    --chrome: linear-gradient(#FFF, #E3EAF2 48%, #C3CFDD 52%, #E9EFF6);
+    --gloss: linear-gradient(#48699A, #22406E 48%, #10233F 52%, #1D3B66);
     --serif: "Playfair Display SC", Georgia, serif;
     --mono: "IBM Plex Mono", "Courier New", monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; color: var(--ink); font: .95rem/1.5 var(--mono); background: #1C181C url("img/fundo.gif"); }
+body { margin: 0; color: var(--ink); font: .95rem/1.5 var(--mono); background: #0A101C url("img/fundo.gif"); }
 /* O botão de animações (js/animacoes.js) para tudo. */
 :root[data-motion="off"] body { background-image: url("img/fundo-parado.gif"); }
 button, input, select { font: inherit; }
@@ -34,8 +38,8 @@ h2 { font-size: 1.35rem; }
 h1:focus { outline: none; }
 p { margin: 0 0 1rem; }
 a { color: inherit; text-underline-offset: 3px; }
-a:hover { color: var(--paper); background: var(--plum); }
-:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+a:hover { color: var(--paper); background: var(--navy); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 [hidden] { display: none !important; }
 
 /* Caixa branca simples. */
@@ -43,34 +47,34 @@ a:hover { color: var(--paper); background: var(--plum); }
 .box > :last-child { margin-bottom: 0; }
 
 /* Painel preto das boas-vindas e dos títulos de página. */
-.dark { position: relative; min-width: 0; padding: 1.25rem 1rem; border: 2px solid var(--ink); background: #211E21; color: #D9D2D6; }
+.dark { position: relative; min-width: 0; padding: 1.25rem 1rem; border: 2px solid var(--line); background: linear-gradient(160deg, #1B2B47, #0A1120 65%); color: #D3DEEA; }
 .dark h1 { color: var(--paper); }
 .dark > :last-child { margin-bottom: 0; }
-.dark a:hover { background: var(--mauve); color: var(--ink); }
-.dark :focus-visible { outline-color: var(--paper); }
+.dark a:hover { background: var(--steel); color: var(--ink); }
+.dark :focus-visible { outline-color: var(--glow); }
 
 /* Título e caixa das colunas laterais. */
-.plate { margin: 0; padding: .5rem .75rem; font: 700 .8rem/1.4 var(--mono); text-transform: uppercase; background: var(--plum); color: var(--paper); }
-.side { margin: 0 0 .9rem; padding: .75rem; border: 2px solid var(--plum); border-top: 0; background: var(--paper); font-size: .85rem; }
+.plate { margin: 0; padding: .5rem .75rem; font: 700 .8rem/1.4 var(--mono); text-transform: uppercase; background: var(--navy) var(--gloss); color: var(--paper); }
+.side { margin: 0 0 .9rem; padding: .75rem; border: 2px solid var(--navy); border-top: 0; background: var(--paper); font-size: .85rem; }
 .side > :last-child { margin-bottom: 0; }
 
 /* 44px de altura mínima para o dedo. */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .3rem .9rem; border: 2px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; }
-.btn:hover { background: var(--plum); color: var(--paper); }
-.btn:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .3rem .9rem; border: 2px solid var(--line); border-radius: 0; background: var(--paper) var(--chrome); color: var(--ink); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--navy) var(--gloss); color: var(--paper); }
+.btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .field { min-width: 0; min-height: 44px; padding: .3rem .6rem; border: 2px solid var(--line); border-radius: 0; background: #FFF; color: var(--ink); }
 .field::placeholder { color: var(--muted); opacity: 1; }
 
 .card { position: relative; border: 2px solid var(--line); background: #FFF; }
-.card:hover, .card:focus-within { border-color: var(--wine); }
+.card:hover, .card:focus-within { border-color: var(--blue); box-shadow: 0 0 8px var(--glow); }
 /* O link do card cobre a área toda. */
 .cover-link::after { content: ""; position: absolute; inset: 0; }
-.cover-link:hover { background: none; color: var(--wine); }
+.cover-link:hover { background: none; color: var(--blue); }
 
 .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: .75rem; }
 .jump { display: flex; flex-wrap: wrap; gap: .5rem; }
 .note { color: var(--muted); }
-.dark .note { color: var(--mauve); }
+.dark .note { color: var(--steel); }
 
 .gif img { max-width: 100%; height: auto; vertical-align: middle; }
 /* Some o fundo preto do GIF no painel escuro. */

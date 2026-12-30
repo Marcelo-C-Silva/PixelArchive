@@ -4,12 +4,12 @@ section { scroll-margin-top: 1rem; }
 ol { margin: 0 0 0 .5rem; padding: 0; list-style: none; border-left: 3px dotted var(--line); }
 li { position: relative; padding: 0 0 1rem 1.25rem; }
 li:last-child { padding-bottom: 0; }
-li::before { content: ""; position: absolute; left: -.55rem; top: 1rem; width: 14px; height: 14px; border: 2px solid var(--ink); background: var(--wine); }
+li::before { content: ""; position: absolute; left: -.55rem; top: 1rem; width: 14px; height: 14px; border: 2px solid var(--ink); background: var(--blue); }
 li.console::before { background: var(--ink); }
-li.industry::before { background: var(--mauve); }
+li.industry::before { background: var(--steel); }
 
 article { padding: .75rem; }
 article p { margin: 0; }
 .meta { font-size: .8rem; color: var(--muted); }
-.year { margin-right: .4rem; font: 1.25rem/1 var(--serif); color: var(--wine); }
+.year { margin-right: .4rem; font: 1.25rem/1 var(--serif); color: var(--blue); }
 h3 { margin: .2rem 0 .3rem; font-size: 1.05rem; }
