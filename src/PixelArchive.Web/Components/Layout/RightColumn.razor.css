@@ -6,7 +6,7 @@ form { display: grid; gap: .5rem; }
 .pong { padding: .4rem; background: var(--ink); text-align: center; }
 ul { margin: 0; padding: 0; list-style: none; }
 li { margin-bottom: .7rem; }
-li a { display: block; }
+li a, .plain { display: block; }
 .new { margin-left: .5ch; padding: 0 .3rem; background: var(--blue); color: var(--paper); font-size: .75rem; }
 
 /* Espaço lateral menor, para caberem dois selos por linha na coluna de 190px. */

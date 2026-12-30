@@ -19,7 +19,14 @@
                 {
                     <span class="new">novo!</span>
                 }
-                <a href="@href">@text</a>
+                @if (href.Length > 0)
+                {
+                    <a href="@href">@text</a>
+                }
+                else
+                {
+                    <span class="plain">@text</span>
+                }
             </li>
         }
     </ul>
@@ -35,7 +42,7 @@
 </div>
 
 @code {
-    // Do mais novo para o mais antigo.
+    // Do mais novo para o mais antigo. Sem endereço, a novidade aparece só como texto.
     private static readonly (string Date, string Text, string Href)[] Updates =
     [
         ("30/12/2026", "Contador de visitantes", ""),
