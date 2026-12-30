@@ -107,6 +107,29 @@ namespace PixelArchive.Infrastructure.Data.Migrations
                     b.ToTable("Platforms");
                 });
 
+            modelBuilder.Entity("PixelArchive.Domain.Entities.VisitorCount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<long>("Total")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("VisitorCounts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Total = 0L
+                        });
+                });
+
             modelBuilder.Entity("GamePlatforms", b =>
                 {
                     b.HasOne("PixelArchive.Domain.Entities.Game", null)

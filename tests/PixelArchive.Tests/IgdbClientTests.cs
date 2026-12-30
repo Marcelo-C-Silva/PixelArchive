@@ -121,6 +121,15 @@ public class IgdbClientTests
     }
 
     [Fact]
+    public async Task Generos_aparecem_em_portugues_e_um_desconhecido_mantem_o_nome()
+    {
+        using var client = Client(new FakeApi((HttpStatusCode.OK,
+            """[{"id":7,"name":"Jogo","genres":[{"id":2,"name":"Point-and-click"},{"id":99,"name":"Novo gênero"}]}]""")));
+
+        Assert.Equal(["Apontar e clicar", "Novo gênero"], (await client.GetGameAsync(7))!.Genres);
+    }
+
+    [Fact]
     public async Task Data_so_com_ano_nao_e_exata()
     {
         using var client = Client(new FakeApi((HttpStatusCode.OK,

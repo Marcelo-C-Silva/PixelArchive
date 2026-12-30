@@ -25,11 +25,13 @@ Museu digital de videogames: catálogo pesquisável de jogos, com capas, anos e 
 | --- | --- | --- |
 | Início | `/` | Jogo do dia, busca rápida e destaques do acervo |
 | Catálogo | `/catalogo` | Busca de jogos, com filtros por ano e plataforma |
-| Jogo | `/jogo/{id}` | Capa, resumo, lançamento, empresas, gêneros, plataformas e screenshots |
+| Jogo | `/jogo/{id}` | Capa, resumo, lançamento, empresas, gêneros, plataformas e imagens |
 | Consoles | `/consoles` | Consoles de mesa e portáteis, separados por geração |
 | Linha do tempo | `/linha-do-tempo` | Marcos da história dos videogames, por década |
 
 Todas as páginas têm um player com músicas no clima dos anos 2000 (drum and bass, breakbeat, trip hop, eletrônica sombria), que começa sozinho, em ordem aleatória, e continua tocando ao navegar pelo site. Quando o navegador bloqueia o som automático, a música começa no primeiro clique ou tecla. Quem clica em parar não ouve de novo até clicar em tocar. Para trocar as faixas, coloque os arquivos em `src/PixelArchive.Web/wwwroot/music` e edite `src/PixelArchive.Web/Components/Shared/Playlist.cs`.
+
+A coluna da esquerda mostra o total de visitantes, contando um por aparelho: na primeira visita, o navegador recebe um cookie sem nenhuma identificação, e recarregar a página não conta de novo. Outro navegador, uma janela anônima ou a limpeza dos cookies contam como visitante novo. O total fica no PostgreSQL; sem o banco, o contador não aparece e o resto do site funciona.
 
 Os resumos dos jogos aparecem em inglês, como vêm da IGDB.
 
@@ -148,7 +150,7 @@ Para parar o site, aperte `Ctrl+C` no terminal. Nas próximas vezes, basta o `do
 | `IGDB:ClientId` | Client ID da Twitch | User Secrets |
 | `IGDB:ClientSecret` | Client Secret da Twitch | User Secrets |
 
-O User Secrets só é lido em desenvolvimento. Fora dele, use variáveis de ambiente, trocando `:` por `__` (dois sublinhados), como em `IGDB__ClientId`. A connection string também precisa ser informada.
+O User Secrets só é lido em desenvolvimento. Fora dele, use variáveis de ambiente, trocando `:` por `__` (dois sublinhados), como em `IGDB__ClientId`. O endereço do banco vem de `ConnectionStrings__PixelArchive` ou, se ela não existir, de `DATABASE_URL`, no formato `postgresql://usuario:senha@servidor/banco`. Hospedagens como a Vercel criam a `DATABASE_URL` sozinhas ao conectar um banco ao projeto. As tabelas são criadas na primeira visita.
 
 ## Problemas comuns
 
@@ -179,7 +181,7 @@ tests/
   PixelArchive.Tests/           Testes automatizados
 ```
 
-As páginas consultam a IGDB direto e guardam as respostas em memória: 10 minutos para jogos e 24 horas para plataformas e consoles. As tabelas do PostgreSQL já existem, mas ainda não são usadas pelas páginas.
+As páginas consultam a IGDB direto e guardam as respostas em memória: 10 minutos para jogos e 24 horas para plataformas e consoles. No PostgreSQL, só o contador de visitantes está em uso; as tabelas de jogos e plataformas já existem, mas as páginas ainda não as usam.
 
 ## Testes
 

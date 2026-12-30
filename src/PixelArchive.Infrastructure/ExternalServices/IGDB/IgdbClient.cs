@@ -168,7 +168,7 @@ public sealed class IgdbClient(
             .Select(s => new Screenshot(ImageUrl(s, "screenshot_med")!, ImageUrl(s, "1080p")!)).ToList() ?? [],
         Companies(game, c => c.Developer),
         Companies(game, c => c.Publisher),
-        Names(game.Genres),
+        Names(game.Genres).Select(GenreNames.ToPortuguese).ToList(),
         Names(game.Platforms),
         Names(game.Franchises));
 

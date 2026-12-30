@@ -27,6 +27,30 @@ public class InfrastructureTests
     }
 
     [Fact]
+    public void Endereco_da_hospedagem_vira_connection_string()
+    {
+        var parsed = new NpgsqlConnectionStringBuilder(DependencyInjection.BuildConnectionString(Config(
+            ("DATABASE_URL", "postgresql://dono:a%40b%3Ac@servidor.exemplo/banco?sslmode=require&channel_binding=require"))));
+
+        Assert.Equal("servidor.exemplo", parsed.Host);
+        Assert.Equal(5432, parsed.Port);
+        Assert.Equal("banco", parsed.Database);
+        Assert.Equal("dono", parsed.Username);
+        Assert.Equal("a@b:c", parsed.Password);
+        Assert.Equal(SslMode.Require, parsed.SslMode);
+    }
+
+    [Fact]
+    public void Connection_string_vale_mais_que_o_endereco_da_hospedagem()
+    {
+        var result = DependencyInjection.BuildConnectionString(Config(
+            ("ConnectionStrings:PixelArchive", "Host=localhost;Database=teste"),
+            ("DATABASE_URL", "postgresql://dono:senha@servidor.exemplo/banco")));
+
+        Assert.Equal("localhost", new NpgsqlConnectionStringBuilder(result).Host);
+    }
+
+    [Fact]
     public void Sem_connection_string_gera_erro_claro() =>
         Assert.Throws<InvalidOperationException>(() => DependencyInjection.BuildConnectionString(Config()));
 

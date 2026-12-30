@@ -46,13 +46,13 @@ else if (_game is not null)
 
     @if (_game.Screenshots.Count > 0)
     {
-        <h2>Screenshots</h2>
+        <h2>Imagens do jogo</h2>
         <div class="shots">
             @for (var i = 0; i < _game.Screenshots.Count; i++)
             {
                 var shot = _game.Screenshots[i];
                 <a class="card" href="@shot.FullUrl" target="_blank" rel="noopener">
-                    <img src="@shot.ThumbnailUrl" alt="Screenshot @(i + 1) de @_game.Name" loading="lazy" />
+                    <img src="@shot.ThumbnailUrl" alt="Imagem @(i + 1) de @_game.Name" loading="lazy" />
                 </a>
             }
         </div>

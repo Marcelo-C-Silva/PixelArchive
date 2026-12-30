@@ -7,6 +7,7 @@ public class PixelArchiveDbContext(DbContextOptions<PixelArchiveDbContext> optio
 {
     public DbSet<Game> Games => Set<Game>();
     public DbSet<Platform> Platforms => Set<Platform>();
+    public DbSet<VisitorCount> VisitorCounts => Set<VisitorCount>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -32,5 +33,7 @@ public class PixelArchiveDbContext(DbContextOptions<PixelArchiveDbContext> optio
             platform.Property(p => p.Name).HasMaxLength(200);
             platform.Property(p => p.LogoUrl).HasMaxLength(500);
         });
+
+        modelBuilder.Entity<VisitorCount>().HasData(new VisitorCount { Id = VisitorCount.SingleId });
     }
 }
